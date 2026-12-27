@@ -18,7 +18,7 @@ if __name__=='__main__':
         n=[0]; names=[]
         def shot(t,ms=1100): pg.wait_for_timeout(ms); names.append(t); pg.screenshot(path=Q+t+'.png')
         def tap(s): pg.click(s)
-        tap('[data-act=start]'); shot('q1'); tap('[data-v=combo]'); shot('q2',1500); tap('[data-v=sometimes]'); shot('q3',1500); tap('[data-v=shine]'); tap('[data-v=tone]'); pg.wait_for_timeout(200); shot('q3b',200); tap('[data-act=qnext]'); shot('q4',1500); tap('[data-v=some]'); shot('q5',1500); tap('[data-v=fragrance]'); tap('[data-act=qnext]'); shot('q6',1300); tap('[data-v=cream]'); tap('[data-v=sun]'); shot('q6b',1000); tap('[data-act=qnext]'); shot('q7',1400); tap('[data-v="30"]')
+        tap('[data-act=start]'); shot('q1'); tap('[data-v=combo]'); shot('q2',1500); tap('[data-v=sometimes]'); shot('q3',1500); tap('[data-v=shine]'); tap('[data-v=tone]'); pg.wait_for_timeout(200); shot('q3b',200); tap('[data-act=qnext]'); shot('q4',1500); tap('[data-v=some]'); shot('q5',1500); tap('[data-v=fragrance]'); tap('[data-act=qnext]'); shot('q6',1300); tap('[data-v=cream]'); tap('[data-v=sun]'); shot('q6b',1000); tap('[data-act=qnext]'); shot('q7',1400); tap('[data-v="40"]')
         shot('p1',1700); tap('[data-act=camOpen]'); shot('p2',1500); tap('[data-act=camSnap]'); shot('p3',900); tap('[data-act=lookNow]'); shot('p4',700); shot('p5',1800); tap('[data-act=useNotes]'); shot('r1',2300)
         tap('.stack [data-to=shelf]'); shot('s1',900); pg.click('.prod >> nth=1'); shot('s2',900); pg.evaluate("document.querySelector('.sheet .in').scrollTop=9999"); shot('s3',300)
         if pg.query_selector('[data-act=swap]'): pg.click('[data-act=swap] >> nth=0'); shot('s4',900)

@@ -53,13 +53,13 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .world.near .soft:not(.night){opacity:1}
 [data-time=pm] .world.near .soft.night{opacity:1}
 .v{position:absolute;display:block;transform-origin:50% 92%;transition:translate .7s var(--e-io),opacity .3s ease}
-.v img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:opacity .9s var(--e-io)}
+.v canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:opacity .9s var(--e-io)}
 .v .night{opacity:0}[data-time=pm] .v .night{opacity:1}
 .v .top{position:absolute;inset:0;transition:transform .42s var(--e-out)}
 .v .hit{position:absolute;left:14%;right:14%;top:6%;bottom:7%;border-radius:18px}
 .v[data-k=cream] .hit,.v[data-k=balm] .hit,.v[data-k=rinse] .hit{top:0}
-.v.open[data-k=treat] .top{transform:translateY(-17%)}
-.v.open[data-k=cream] .top{transform:translate(-5%,-32%) rotate(-7deg)}
+.v.open[data-s=drop] .top{transform:translateY(-17%)}
+.v.open:is([data-s=jar],[data-s=tub],[data-s=pot]) .top{transform:translate(-5%,-32%) rotate(-7deg)}
 .v .drop{position:absolute;width:5px;height:7px;border-radius:50% 50% 50% 50%/62% 62% 42% 42%;background:#FFF8F1;box-shadow:inset -1px -1px 1px rgba(112,66,90,.18);opacity:0;pointer-events:none}
 .hot{position:absolute;border-radius:40px}
 /* Dewey: the mirror's face, in layers so he can blink and look around */
@@ -94,19 +94,6 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .mark{flex:none;display:block;width:37px;height:40px}
 .mark.think{animation:ponder 2.8s infinite cubic-bezier(.77,0,.175,1);transform-origin:50% 82%}
 @keyframes ponder{0%,8%,94%,100%{transform:none}26%,44%{transform:rotate(-11deg)}62%,80%{transform:rotate(11deg)}}
-.logo b{font-weight:inherit}
-/* on the shelf, Dewey is the mirror itself, so the header is just the name */
-[data-view=welcome] .logo .mark,[data-view=today] .logo .mark,[data-view=result] .logo .mark,[data-view=done] .logo .mark,[data-view=boot] .logo .mark{display:none}
-.logo{display:flex;align-items:center;gap:9px;min-height:44px;font:600 22px/1 var(--head);letter-spacing:-.035em}
-.mark{flex:none;display:block;width:36px;height:36px}
-.mark .ey circle{transform-box:fill-box;transform-origin:50% 50%}
-.mark.hi .ey circle{animation:blink .3s 1.5s cubic-bezier(.77,0,.175,1)}
-.mark.think .ey{animation:glance 2.6s infinite cubic-bezier(.77,0,.175,1)}
-.mark.think .ey circle{animation:blink2 2.6s infinite}
-@keyframes blink{0%,100%{transform:none}50%{transform:scaleY(.06)}}
-@keyframes blink2{0%,82%,92%,100%{transform:none}87%{transform:scaleY(.06)}}
-@keyframes glance{0%,10%,92%,100%{transform:none}24%,44%{transform:translateX(-3.2px)}58%,78%{transform:translateX(3.2px)}}
-
 .icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.72);transition:transform .14s var(--e-out)}
 .time{position:relative;display:flex;align-items:center;width:84px;height:44px;border-radius:22px;background:rgba(255,255,255,.72);transition:transform .14s var(--e-out)}
 .time svg{position:relative;width:20px;height:20px;margin:0 11px;transition:opacity .3s}
@@ -115,17 +102,17 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 [data-view=ritual] .bar .rest,[data-view=quiz] .bar .rest,[data-view=photo] .bar{opacity:0;pointer-events:none;visibility:hidden}
 .bar .go{position:absolute;right:20px;top:calc(var(--top) + 12px)}
 #app:not([data-view=ritual]) .bar .go{display:none}
-[data-view=shelf] .time,[data-view=photos] .time,[data-view=ask] .time{visibility:hidden}
+[data-view=browse] .time,[data-view=shelf] .time,[data-view=photos] .time,[data-view=ask] .time{visibility:hidden}
 
 /* ---------- content that sits under (and scrolls over) the shelf ---------- */
 .pane{position:absolute;z-index:4;inset:0;overflow-y:auto;overscroll-behavior:contain;pointer-events:none;scrollbar-width:none}
 .pane::-webkit-scrollbar{display:none}
 .pane>*{pointer-events:auto}
-.gap{height:var(--sv);pointer-events:none}
+.gap{height:var(--sv)}
 .body{position:relative;min-height:calc(100% - var(--sv));padding:2px 24px calc(40px + var(--bot));background:var(--page)}
 .body::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:46px;background:linear-gradient(to top,var(--page),color-mix(in srgb,var(--page) 0%,transparent));pointer-events:none}
 .tabbed .body{padding-bottom:calc(112px + var(--bot))}
-.full{background:var(--page)}
+.full{background:var(--page);pointer-events:auto}
 .full .body{min-height:100%;padding-top:calc(var(--top) + 76px)}
 .full .body::before{display:none}
 .full.glass,.full.glass .body{background:var(--mirror)}
@@ -170,7 +157,7 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
 .help{margin-top:8px;color:var(--ink-2)}
 .opts{display:grid;gap:10px;margin-top:20px}
 .opts.two{grid-template-columns:1fr 1fr}
-.opts.two .opt{position:relative;padding:10px 12px 10px 16px}
+.opts.two{gap:8px;margin-top:14px}.opts.two .wide{grid-column:1/-1}.opts.two .opt{position:relative;min-height:50px;padding:10px 12px 10px 16px}
 .opts.two .tick{position:absolute;right:9px;width:24px;height:24px}
 .stick{position:sticky;z-index:2;bottom:calc(16px + var(--bot))}
 .stick::before{content:"";position:absolute;z-index:-1;inset:-26px -24px -60px;background:linear-gradient(to top,var(--page) 62%,color-mix(in srgb,var(--page) 0%,transparent));pointer-events:none}
@@ -188,7 +175,7 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
 .tile .pic{margin-inline:-30px}
 .tile .tick{position:absolute;right:10px;top:10px;background:var(--apricot)}
 .pic{position:relative;display:block}
-.pic img{position:absolute;inset:0;width:100%;height:100%}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%}.pic{opacity:0;transition:opacity .25s ease}.pic.on{opacity:1}
 
 /* ---------- today ---------- */
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
@@ -222,6 +209,16 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
 .prod .by{margin-top:3px;font-size:15px;line-height:1.35;color:var(--ink-2)}
 .fine{margin-top:22px;padding:18px 20px;border-radius:22px;background:var(--sage);font-size:15px;line-height:1.5}
 .fine b{font-weight:600}
+
+.prods.tight{gap:10px}.prods.tight .prod{grid-template-columns:76px 1fr;gap:14px}.prods.tight .thumb{height:92px}.prods.tight h3{font-size:16.5px}
+.fit{display:inline-block;margin-top:7px;padding:4px 11px;border-radius:12px;font-weight:600;font-size:14px;line-height:1.3;background:rgba(112,66,90,.08)}.fit.l3{background:var(--apricot)}.fit.l2{background:var(--apricot-soft)}.fit.l1{background:var(--sage)}
+.no{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--ink-2)}
+.find{display:block;width:100%;height:54px;margin-top:18px;padding:0 20px;border:0;border-radius:27px;background:var(--card);box-shadow:0 0 0 1px var(--hair);-webkit-appearance:none;appearance:none}.find::placeholder{color:var(--ink-2);opacity:1}
+.kinds{display:flex;gap:8px;margin:14px -24px 0;padding:2px 24px 4px;overflow-x:auto;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
+.kind{flex:none;min-height:44px;padding:0 17px;border-radius:22px;background:var(--sage);font-weight:500}.kind[aria-pressed=true]{background:var(--apricot);font-weight:600}
+.btn.back{width:auto;justify-content:flex-start;padding:0 8px 0 0;margin:-14px 0 4px -6px;text-decoration:none;gap:4px}
+.why{display:grid;gap:8px}.why li{display:flex;gap:10px}.why svg{width:19px;height:19px;margin-top:3px}
+.btn.soft{background:var(--sage);box-shadow:none}.alt .pic{flex:none}
 
 /* ---------- photo ---------- */
 .cam .body{padding-top:0;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100%}
@@ -319,13 +316,13 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
   .prod:hover,.chip:hover,.row:hover{filter:brightness(1.015)}
   .tabs button:hover{color:var(--ink)}
 }
-@media (max-height:640px){.body{padding-bottom:calc(24px + var(--bot))}.opt{min-height:54px}.opts,.tiles{margin-top:14px;gap:8px}}
+@media (max-height:640px){.bub{display:none}.body{padding-bottom:calc(24px + var(--bot))}.opt{min-height:54px}.opts,.tiles{margin-top:14px;gap:8px}}
 
 /* ---------- wide screens: shelf on the left, words on the right ---------- */
 @media (min-width:860px){
   .stage{width:58%;height:100%}
   .stage::after{inset:0 -1px 0 auto;height:auto;width:min(26%,220px);background:linear-gradient(to right,color-mix(in srgb,var(--page) 0%,transparent),var(--page))}
-  .pane:not(.full){left:56%}
+  .pane:not(.full){left:56%;pointer-events:auto}
   .pane:not(.full) .gap{display:none}
   .pane:not(.full) .body{display:grid;align-content:center;background:none;min-height:100%;max-width:520px;padding-block:100px 120px}
   .pane:not(.full) .body::before{display:none}
@@ -390,6 +387,8 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
 </div>
 <div id="layer"></div>
 <div class="sr" id="say" role="status" aria-live="polite"></div>
+<script src="match.js"></script>
+<script src="bottles.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

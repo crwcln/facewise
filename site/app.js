@@ -1,60 +1,8 @@
 {
 'use strict';
 /* ================= products =================
-   Checked on brand and store pages on December 26, 2026. p = price in US dollars for the size shown.
-   t = how well it suits each skin type, sens: 2 made for sensitive skin, 1 fine, 0 can sting.
-   g = goals it helps with. ff = no added fragrance (confirmed), nia = has niacinamide, ret = retinol, both = moisturizer and sunscreen in one. */
-const CHECKED = 'December 26, 2026';
-const PRODUCTS = [
-  {id:'lf',s:'wash',b:'La Roche-Posay',n:'Toleriane Purifying Foaming Face Wash',p:16,sz:'200 ml',ff:1,nia:1,sens:2,t:{combo:4,oily:3,balanced:2},g:{shine:2,redness:1},
-   has:'Niacinamide, ceramide-3',why:'It’s made for normal to oily skin that can also be sensitive. It takes the oil off and has no fragrance.',u:'https://www.laroche-posay.us/our-products/face/face-wash/toleriane-purifying-foaming-face-wash-tolerianepurifyingfoamingfacialwash.html'},
-  {id:'cf',s:'wash',b:'CeraVe',n:'Foaming Facial Cleanser',p:16,nia:1,sens:1,t:{oily:4,combo:3},g:{shine:2},
-   has:'Ceramides, hyaluronic acid, niacinamide',why:'It’s made for normal to oily skin. It foams and lifts oil, with ceramides so your face doesn’t feel stripped.',u:'https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser'},
-  {id:'ch',s:'wash',b:'CeraVe',n:'Hydrating Facial Cleanser',p:16,ff:1,sens:1,t:{dry:5,balanced:5},g:{dry:2},
-   has:'Ceramides, hyaluronic acid',why:'It’s made for normal to dry skin. It cleans without leaving your face tight, and has no fragrance.',u:'https://www.cerave.com/skincare/cleansers/hydrating-facial-cleanser'},
-  {id:'vg',s:'wash',b:'Vanicream',n:'Gentle Facial Cleanser',p:11,sz:'8 oz',ff:1,sens:2,t:{dry:3,balanced:3,combo:2,oily:1},g:{redness:2},
-   has:'Glycerin. Soap-free and sulfate-free',why:'It’s made for sensitive skin, with no fragrance, soap or sulfates.',u:'https://www.vanicream.com/product/vanicream-facial-cleanser'},
-
-  {id:'nz',s:'treat',b:'The Ordinary',n:'Niacinamide 10% + Zinc 1%',p:6,sz:'30 ml',ff:1,nia:1,sens:1,t:{oily:2,combo:2,balanced:1},g:{shine:5,tone:1},
-   has:'Niacinamide, zinc PCA',why:'It goes after visible shine and uneven texture. It isn’t an acne treatment.',how:'Spread a few drops over your whole face, then give it a minute to sink in.',u:'https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html'},
-  {id:'bh',s:'treat',b:'Paula’s Choice',n:'Skin Perfecting 2% BHA Liquid Exfoliant',p:15,sz:'the 1 oz size',ff:1,sens:0,t:{oily:2,combo:2,balanced:1,dry:-2},g:{breakouts:6,shine:2},nights:[1,3,5],
-   has:'Salicylic acid',why:'It’s a leave-on salicylic acid. It loosens the oil and dead skin that clog pores.',how:'Smooth a thin layer over your face with your hands or a cotton round. Leave it on, and keep clear of your eyes.',
-   mind:['Allergic to salicylates, like aspirin? Ask a doctor first.','Wear sunscreen the next day.','Under 18? Check with a parent or doctor before starting an acid.'],u:'https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201-2010.html'},
-  {id:'az',s:'treat',b:'The Ordinary',n:'Azelaic Acid Suspension 10%',p:12,sz:'30 ml',ff:1,sens:1,t:{oily:1,combo:1,balanced:1,dry:1},g:{redness:6,tone:4,breakouts:3},
-   has:'Azelaic acid',why:'It goes after the look of redness and uneven tone.',how:'Spread a thin layer over your whole face, before your cream.',
-   mind:['If it stings or burns, rinse it off and stop.'],u:'https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html'},
-  {id:'rt',s:'treat',b:'CeraVe',n:'Resurfacing Retinol Serum',p:22,ff:1,nia:1,ret:1,sens:0,t:{oily:1,combo:1,balanced:1},g:{tone:6,breakouts:1},nights:[1,3,5],
-   has:'Encapsulated retinol, licorice root, niacinamide, ceramides',why:'It helps fade the marks breakouts leave behind. Night only.',how:'Smooth a thin layer over dry skin. Keep clear of your eyes and lips.',
-   mind:['Dermatologists say not to use retinoids during pregnancy.','Wear sunscreen every morning while you use it.','Under 18? Check with a parent or doctor before starting retinol.'],u:'https://www.cerave.com/skincare/facial-serums/resurfacing-retinol-serum'},
-
-  {id:'lm',s:'cream',b:'La Roche-Posay',n:'Toleriane Double Repair Matte Face Moisturizer',p:25,ff:1,nia:1,sens:1,t:{oily:5,combo:4},g:{shine:2},
-   has:'Ceramide-3, niacinamide, glycerin',why:'It’s a light gel made for oily skin. It hydrates without adding shine.',u:'https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-matte-face-moisturizer-for-oily-skin-3337875782999.html'},
-  {id:'pm',s:'cream',b:'CeraVe',n:'PM Facial Moisturizing Lotion',p:20,ff:1,nia:1,sens:1,t:{balanced:5,combo:4,oily:4,dry:2},g:{},
-   has:'Niacinamide, hyaluronic acid, ceramides',why:'It’s light and oil-free, and it suits any skin type.',u:'https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion'},
-  {id:'mc',s:'cream',b:'CeraVe',n:'Moisturizing Cream',p:15,ff:1,sens:1,t:{dry:6,balanced:3},g:{dry:3},
-   has:'Ceramides, hyaluronic acid',why:'It’s a thick, fragrance-free cream for skin that runs dry.',u:'https://www.cerave.com/skincare/moisturizers/moisturizing-cream'},
-  {id:'vd',s:'cream',b:'Vanicream',n:'Daily Facial Moisturizer',p:17,sz:'3 oz',ff:1,sens:2,t:{balanced:3,dry:3,combo:3,oily:2},g:{redness:2},
-   has:'Hyaluronic acid, five ceramides',why:'It’s light, made for sensitive skin, and has no fragrance or dyes.',u:'https://www.vanicream.com/product/vanicream-daily-facial-moisturizer'},
-  {id:'ld',s:'cream',b:'La Roche-Posay',n:'Toleriane Double Repair Face Moisturizer',p:25,sz:'100 ml',ff:1,nia:1,sens:2,t:{balanced:4,dry:3,combo:3,oily:1},g:{},
-   has:'Ceramide-3, niacinamide, glycerin',why:'It’s an oil-free daily cream for any skin type, sensitive skin included.',u:'https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-face-moisturizer-tolerianedoublerepair.html'},
-
-  {id:'ls',s:'sun',b:'La Roche-Posay',n:'Toleriane Double Repair Matte Moisturizer SPF 30',p:26,ff:1,nia:1,both:1,sens:1,t:{oily:5,combo:5},g:{shine:2},
-   has:'SPF 30, ceramide-3, niacinamide',why:'It’s moisturizer and sunscreen in one, made for oily skin. That’s one less product in the morning.',u:'https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-matte-face-moisturizer-spf-30-for-oily-skin-3606000638709.html'},
-  {id:'l3',s:'sun',b:'La Roche-Posay',n:'Toleriane Double Repair Moisturizer SPF 30',p:26,sz:'100 ml',ff:1,nia:1,both:1,sens:1,t:{balanced:5,dry:4,combo:3},g:{},
-   has:'SPF 30, ceramides, niacinamide',why:'It’s moisturizer and sunscreen in one, for any skin type. That’s one less product in the morning.',u:'https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-facial-moisturizer-with-spf-tolerianedoublerepairuvspf30.html'},
-  {id:'vs',s:'sun',b:'Vanicream',n:'Facial Moisturizer SPF 30',p:16,sz:'2.5 oz',ff:1,both:1,sens:2,t:{dry:4,balanced:3,combo:3,oily:2},g:{redness:2},
-   has:'SPF 30 from zinc oxide',why:'It’s moisturizer and zinc sunscreen in one, made for sensitive skin.',mind:['Mineral sunscreens can look pale on deeper skin. Test a little on your jaw first.'],u:'https://www.vanicream.com/face-products'},
-  {id:'cs',s:'sun',b:'CeraVe',n:'Hydrating Mineral Sunscreen SPF 30 Face Lotion',p:16,ff:1,nia:1,sens:1,t:{balanced:3,dry:3,combo:2,oily:2},g:{},
-   has:'Zinc oxide, titanium dioxide, ceramides',why:'It’s a mineral sunscreen for any skin type, at a drugstore price.',mind:['It can look pale on deeper skin. CeraVe also sells it with a light, medium or deep tint.'],u:'https://www.cerave.com/sunscreen/face/hydrating-mineral-sunscreen-face-lotion-spf-30'},
-  {id:'ez',s:'sun',b:'EltaMD',n:'UV Clear Broad-Spectrum SPF 46',p:46,sz:'1.7 oz',ff:1,nia:1,sens:2,t:{oily:4,combo:3,balanced:2},g:{breakouts:4,redness:2},
-   has:'Zinc oxide, 5% niacinamide',why:'It’s oil-free and made for skin that breaks out or turns red.',mind:['EltaMD says it works best on fair to medium skin. There’s a deep-tinted version for darker skin.'],u:'https://eltamd.com/products/uv-clear-broad-spectrum-spf-46'},
-
-  {id:'sc',s:'shave',b:'Vanicream',n:'Shave Cream',p:null,sz:'6 oz',ff:1,sens:2,t:{oily:1,combo:1,balanced:1,dry:1},g:{},
-   has:'Glycerin, panthenol. Alcohol-free',why:'It’s made for skin that gets irritated easily. No fragrance or alcohol.',u:'https://www.vanicream.com/product/vanicream-shave-cream'},
-  {id:'cb',s:'balm',b:'La Roche-Posay',n:'Cicaplast Balm B5+',p:19,ff:1,sens:2,t:{dry:2,combo:1,balanced:1,oily:1},g:{dry:3},
-   has:'Panthenol',why:'It’s a balm for dry, irritated spots. A dab goes a long way.',u:'https://www.laroche-posay.us/our-products/body/body-lotion/cicaplast-balm-b5-for-dry-skin-irritations-cicaplastbalmb5.html'}
-];
-const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+   The list lives in products.json and Match (match.js) scores it. Bottles (bottles.js) paints each container. */
+const CHECKED = 'December 26, 2026', byId = Match.by;
 
 /* ================= steps ================= */
 const STEP = {
@@ -67,7 +15,7 @@ const STEP = {
   balm:{t:'Balm',say:'balm',secs:0,how:'A dab on the dry spots only.'}
 };
 const WORDS = ['No','One','Two','Three','Four','Five','Six'];
-const GOALS = {shine:'less shine',breakouts:'fewer breakouts',redness:'less redness',dry:'softer dry patches',tone:'a more even tone'};
+const GOALS = {shine:'less shine',breakouts:'fewer breakouts',lines:'softer fine lines',redness:'less redness',dry:'softer dry patches',tone:'a more even tone'};
 const SEEN = {shine:'Shine',redness:'Redness',dry:'Dry patches',breakouts:'Breakouts',tone:'Marks or uneven tone',razor:'Razor bumps'};
 
 /* ================= the seven questions ================= */
@@ -77,7 +25,7 @@ const QUIZ = [
   {k:'sens',h:'How often does your skin sting or turn red?',shelf:['wash','treat','cream'],cam:'cream',
    o:[['often','Often','Lots of products bother it'],['sometimes','Now and then'],['rarely','Rarely']]},
   {k:'goals',max:2,h:'What would you like to change?',help:'Pick up to two',shelf:['wash','treat','cream'],cam:'treat',two:1,
-   o:[['shine','Less shine'],['breakouts','Fewer breakouts'],['redness','Less redness'],['dry','Softer dry patches'],['tone','More even tone'],['simple','Keep it simple']]},
+   o:[['shine','Less shine'],['breakouts','Fewer breakouts'],['redness','Less redness'],['dry','Softer dry patches'],['tone','More even tone'],['lines','Softer fine lines'],['simple','Keep it simple',,1]]},
   {k:'shave',h:'Do you shave your face?',shelf:['shave'],cam:'shave',
    o:[['most','Most days'],['some','Sometimes'],['beard','I have a beard'],['no','No']]},
   {k:'avoid',max:3,h:'Anything to keep out?',help:'Pick any that apply',shelf:['treat','cream','balm'],cam:'home',
@@ -85,9 +33,9 @@ const QUIZ = [
   {k:'own',max:3,tiles:1,h:'What’s already on your shelf?',help:'Tap what you own. We’ll use it up before suggesting anything new.',shelf:'own',cam:'home',
    o:[['wash','Face wash'],['cream','Moisturizer'],['sun','Sunscreen'],['none','None of these',,1]]},
   {k:'budget',h:'How much feels okay per product?',shelf:['wash','treat','cream','sun'],cam:'home',
-   o:[['20','Up to $20'],['30','Up to $30'],['any','Whatever works best']]}
+   o:[['20','Up to $20'],['40','Up to $40'],['80','Up to $80'],['any','Whatever works best']]}
 ];
-const SAMPLE = {feel:'combo',sens:'sometimes',goals:['shine'],shave:'some',avoid:['fragrance'],own:['cream'],budget:'30'};
+const SAMPLE = {feel:'combo',sens:'sometimes',goals:['shine'],shave:'some',avoid:['fragrance'],own:['cream'],budget:'40'};
 
 /* ================= small helpers ================= */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -131,39 +79,37 @@ const urlOf = p => { if (!urls.has(p.id)) urls.set(p.id, URL.createObjectURL(p.b
 
 /* ================= picking the products ================= */
 const goalsOf = a => [...new Set([...(a.goals || []), ...S.seen.filter(x => GOALS[x])])].filter(g => g !== 'simple');
-function rank(slot, a = S.a) {
-  const goals = goalsOf(a), limit = {20:20, 30:30}[a.budget] ?? 1e9, no = a.avoid || [];
-  return PRODUCTS.filter(p => p.s === slot && !(no.includes('fragrance') && !p.ff) && !(no.includes('niacinamide') && p.nia) && !(no.includes('retinol') && p.ret))
-    .map(p => {
-      let n = p.t[a.feel] ?? 0;
-      const hit = goals.reduce((m, g) => m + (p.g[g] || 0) * ((a.goals || []).includes(g) ? 1 : .6), 0); n += hit;
-      if (a.sens === 'often') n += p.sens === 2 ? 4 : p.sens === 0 ? -20 : 0;
-      if (a.sens === 'sometimes') n += p.sens === 2 ? 1 : p.sens === 0 ? -1 : 0;
-      if (p.p > limit) n -= 7;
-      if ((a.goals || []).includes('simple') && p.both) n += 2;
-      return {p, n, hit};
-    })
-    .filter(x => slot === 'treat' ? x.hit >= 2.4 && x.n > 0 : x.n > -6)
-    .sort((x, y) => y.n - x.n || (x.p.p ?? 0) - (y.p.p ?? 0)).map(x => x.p);
-}
+const prof = (a = S.a) => ({...a, goals:goalsOf(a), first:(a.goals || []).filter(g => g !== 'simple')});
+let planKey = '', planWas = null;
 function plan(a = S.a) {
-  const goals = goalsOf(a), own = a.own || [], out = {};
-  const slots = ['wash', 'treat', 'cream', 'sun'];
+  const A = prof(a), key = JSON.stringify([A, S.swaps, S.seen]); if (key === planKey) return planWas;
+  const own = a.own || [], out = {}, slots = ['wash', ...(A.goals.length ? ['treat'] : []), 'cream', 'sun'], fixed = {};
   if (['most', 'some'].includes(a.shave) || S.seen.includes('razor')) slots.push('shave');
-  if (goals.includes('dry')) slots.push('balm');
-  for (const slot of slots) {
-    const r = rank(slot, a); if (!r.length) continue;
-    const pick = r.find(p => p.id === S.swaps[slot]) || r[0];
-    out[slot] = {slot, pick, alts: r.filter(p => p !== pick).slice(0, 3), own: own.includes(slot)};
+  if (A.goals.includes('dry')) slots.push('balm');
+  for (const s of slots) { const p = byId[S.swaps[s]]; if (p && p.s === s && !Match.no(p, A)) fixed[s] = p; }
+  const pick = Match.team(slots, A, fixed);
+  for (const slot of slots) if (pick[slot]) out[slot] = {slot, pick:pick[slot], alts:Match.rank(slot, A, slot === 'treat' ? null : pick.treat).map(x => x.p).filter(p => p !== pick[slot]).slice(0, 3), own:own.includes(slot)};
+  planKey = key; planWas = out; return out;
+}
+const nights = p => p.s !== 'treat' ? null : p.look.text.startsWith('peel') ? [3] : p.st >= 2 || Match.has(p, 'ret') ? [1, 3, 5] : null;
+/* how well every product suits this person, worked out once per set of answers */
+let boardKey = '', boardWas = null;
+function board() {
+  const A = prof(), key = JSON.stringify(A); if (key === boardKey) return boardWas; const m = new Map(), T = plan().treat?.pick;
+  for (const s in Match.inSlot) {
+    const ok = []; for (const p of Match.inSlot[s]) { const no = Match.no(p, A); if (no) { m.set(p.id, {v:-99, level:0, word:'Skip it', say:no}); continue; } const v = Match.score(p, A, s === 'treat' ? null : T); ok.push([p, v, s === 'treat' ? p._hit : 9]); }
+    const top = Math.max(...ok.filter(x => x[2] >= 2).map(x => x[1]), -50), base = top > -50 ? top : Math.max(...ok.map(x => x[1]), 0);
+    for (const [p, v, hit] of ok) { const d = base - v; m.set(p.id, hit < 2 ? {v:v - 20, level:0, word:'Not for your goals'} : d < .75 ? {v, level:3, word:'Great match'} : d < 1.8 ? {v, level:2, word:'Good match'} : d < 3.4 ? {v, level:1, word:'It’s okay'} : {v, level:0, word:'Not your best bet'}); }
+    for (const [p] of ok) m.get(p.id).d = base - m.get(p.id).v;
   }
-  return out;
+  boardKey = key; boardWas = m; return m;
 }
 /* which steps happen on a given morning or night */
 function steps(time, d = new Date(), P = plan()) {
   const o = [];
   if (time === 'pm') {
     if (P.wash) o.push('wash');
-    if (P.treat && (!P.treat.pick.nights || P.treat.pick.nights.includes(d.getDay()))) o.push('treat');
+    if (P.treat && (!nights(P.treat.pick) || nights(P.treat.pick).includes(d.getDay()))) o.push('treat');
     if (P.cream) o.push('cream'); if (P.balm) o.push('balm');
   } else {
     o.push(S.a.feel === 'oily' ? 'wash' : 'rinse');
@@ -174,29 +120,31 @@ function steps(time, d = new Date(), P = plan()) {
   return o;
 }
 const FEEL = {dry:'You said your face feels tight by the afternoon.', oily:'You said you get shiny all over.', combo:'You said your nose and forehead get shiny.', balanced:'You said your skin stays even through the day.'};
-function because(item) {
-  const {pick:p, slot} = item, a = S.a, g = goalsOf(a).filter(x => p.g[x]).sort((x, y) => p.g[y] - p.g[x])[0];
-  if (slot === 'treat') return `${(a.goals || []).includes(g) ? 'You asked for' : 'Your photo pointed to'} ${GOALS[g] || 'this'}. ${p.why}`;
-  if (slot === 'sun') return `Dermatologists tell everyone to wear it. ${p.why}`;
-  if (slot === 'shave') return `You shave${a.shave === 'most' ? ' most days' : a.shave === 'some' ? ' sometimes' : ''}. ${p.why}`;
-  if (slot === 'balm') return `You asked for softer dry patches. ${p.why}`;
-  if (a.sens === 'often' && p.sens === 2) return `You said products often bother your skin. ${p.why}`;
-  return `${FEEL[a.feel] || ''} ${p.why}`;
-}
-const price = p => p.p == null ? 'Check the price in store' : `About $${p.p}${p.sz ? ` for ${p.sz.replace(/ (?=\S+$)/, '\u00a0')}` : ''}`;
-const bill = P => { const b = Object.values(P).filter(i => !i.own); return {n:b.length, sum:b.reduce((s, i) => s + (i.pick.p || 0), 0), open:b.some(i => i.pick.p == null), own:Object.values(P).filter(i => i.own).length}; };
+const reasons = p => { const w = Match.why(p, prof()); return w.length ? w : [p.why || 'It fits your answers better than most of its kind.']; };
+const THEN = {1:'in July 2024', 2:'in March 2023'};
+const price = p => p.p == null ? 'Check the price in store' : `${p.y ? 'Was' : 'About'} $${p.p}${p.sz ? ` for ${p.sz.replace(/ (?=\S+$)/, '\u00a0')}` : ''}${p.y ? ' ' + THEN[p.y] : ''}`;
+const bill = P => { const b = Object.values(P).filter(i => !i.own); return {n:b.length, sum:Math.round(b.reduce((s, i) => s + (i.pick.p == null ? 0 : Match.now(i.pick)), 0)), open:b.some(i => i.pick.p == null), own:Object.values(P).filter(i => i.own).length}; };
+const seek = (p, pics) => `https://www.google.com/search?${pics ? 'udm=2' : 'udm=28'}&q=${encodeURIComponent(p.b + ' ' + p.n)}`;
 
 /* ================= the shelf: one room, one camera =================
    World units are 10 cm. x runs left to right, v runs up. The room picture covers 8.2 by 4.9 units. */
 const ROOM = {w:8.2, h:4.9, v1:3.8525, base:-.047};
-const M = {wash:{w:1.34,h:2.0583,vis:1.70,gw:.80,dx:.05,top:'under'}, treat:{w:1.06,h:1.6633,vis:1.33,gw:.56,top:'under'}, cream:{w:1.34,h:.9916,vis:.68,gw:.90,top:'over'}, sun:{w:1.14,h:1.7028,vis:1.33,gw:.66}, shave:{w:1.22,h:1.841,vis:1.47,gw:.74}, balm:{w:1.1,h:.8336,vis:.5,gw:.64}, rinse:{w:1.58,h:.8534,vis:.52,gw:1.08}};
+const M = {};                          // the container standing in each place, with its size
+/* plain bottles for steps with no product yet, and for things people already own */
+const PLAIN = {wash:{s:'pump', a:'#FFF6EE', b:'#FFB890', text:'wash'}, treat:{s:'drop', a:'#E3EBE2', b:'#FFFAF6', text:'treat'}, cream:{s:'jar', a:'#FFD6BF', b:'#FFFAF6', text:'cream'}, sun:{s:'tube', a:'#FFFAF6', b:'#FFC9A3', text:'SPF'}, shave:{s:'big', a:'#E3EBE2', b:'#CDDACB', text:'shave'}, balm:{s:'pot', a:'#FFF6EE', b:'#E8D3DC', text:'balm'}, rinse:{s:'rinse', a:'#FFF6EE', b:'#DCEBEA', text:''}};
+const lookFor = k => { if (k === 'rinse' || !S.a.feel) return PLAIN[k]; if (view === 'quiz' && QUIZ[S.q]?.k === 'own') return PLAIN[k]; const it = plan()[k]; return !it ? PLAIN[k] : it.own ? {...PLAIN[k], text:'yours'} : it.pick.look; };
+const LIFT = ['drop', 'jar', 'tub', 'pot'], PRESS = ['pump', 'foam', 'oil', 'slim', 'spray'];
 const B = .17, PX = 100;
 const at = {};                         // x of each bottle on the shelf
 let timeNow = (() => { const h = new Date().getHours(); return h >= 4 && h < 16 ? 'am' : 'pm'; })();
-const src = (k, t, top) => `img/${k}${top ? '-top' : ''}_${t}.webp`;
-const art = k => { const m = M[k], im = (t, top) => `<img src="${src(k, t, top)}" class="${t === 'pm' ? 'night' : ''}" alt="" draggable="false">`, b = im('am') + im('pm'), h = m.top ? `<span class="top">${im('am', 1) + im('pm', 1)}</span>` : ''; return m.top === 'under' ? h + b : b + h; };
-/* a still of one bottle at a given height in px */
-const pic = (k, px, max = 999) => { const m = M[k], s = Math.min(px / (m.vis + .22), max / m.gw), h = m.h * s; return `<span class="pic v" data-k="${k}" style="position:relative;width:${(m.w * s).toFixed(1)}px;height:${h.toFixed(1)}px;margin-top:${(px - h).toFixed(1)}px">${art(k)}</span>`; };
+const copy = (c, cls = '') => { c.className = cls; return c; };
+/* a still of one bottle at a given height in px; it paints itself when it comes near the screen */
+const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); e.target.paint(); } }, {rootMargin:'400px'});
+customElements.get('fw-pic') || customElements.define('fw-pic', class extends HTMLElement {
+  connectedCallback() { if (!this.firstChild) near.observe(this); } disconnectedCallback() { near.unobserve(this); }
+  async paint() { try { this.replaceChildren(await Bottles.still(JSON.parse(this.dataset.lk), +this.dataset.px * Math.min(3, devicePixelRatio || 1))); this.classList.add('on'); } catch { this.classList.add('off'); } }
+});
+const pic = (lk, px, max = 999, top = 999) => { const m = Bottles.SHAPE[lk.s], s = Math.min(px / (m.vis + .22), max / m.gw, top); return `<fw-pic class="pic" data-lk="${esc(JSON.stringify(lk))}" data-px="${(m.vis * s).toFixed(0)}" style="width:${(m.w * s).toFixed(1)}px;height:${(m.h * s).toFixed(1)}px;margin-top:${(px - m.h * s).toFixed(1)}px"></fw-pic>`; };
 
 function arrange(keys, room = 3.35) {
   let tot = keys.reduce((s, k) => s + M[k].gw, 0), gap = .1;
@@ -206,22 +154,24 @@ function arrange(keys, room = 3.35) {
 }
 let shelfKeys = [];
 function setShelf(keys, {drop = true, gap = 95, wait:hold = 0, room} = {}) {
+  for (const k of keys) { const lk = lookFor(k); M[k] = {...Bottles.SHAPE[lk.s], lk, key:JSON.stringify(lk)}; }
   arrange(keys, room);
   const had = new Set(shelfKeys); shelfKeys = keys.slice();
-  for (const el of $$('.v', shelfEl)) if (!keys.includes(el.dataset.k) && !el.dataset.gone) {
+  for (const el of $$('.v', shelfEl)) if ((!keys.includes(el.dataset.k) || el.dataset.look !== M[el.dataset.k].key) && !el.dataset.gone) {
     el.dataset.gone = 1; const a = el.animate([{opacity:1, transform:'none'}, {opacity:0, transform:'translateY(10px) scale(.96)'}], {duration:calm.matches ? 1 : 200, easing:'ease-out', fill:'forwards'}); a.onfinish = () => el.remove();
   }
   let i = 0;
   for (const k of keys) {
     let el = $(`.v[data-k=${k}]:not([data-gone])`, shelfEl); const m = M[k], left = (at[k] + ROOM.w / 2) * PX;
     if (!el) {
-      el = document.createElement('div'); el.className = 'v'; el.dataset.k = k;
+      el = document.createElement('div'); el.className = 'v'; el.dataset.k = k; el.dataset.s = m.lk.s; el.dataset.look = m.key;
       el.style.cssText = `left:${-m.w * PX / 2}px;top:${(ROOM.v1 - ROOM.base + B - m.h) * PX}px;width:${m.w * PX}px;height:${m.h * PX}px;translate:${left}px 0`;
-      el.innerHTML = art(k) + `<button class="hit" data-act="bottle" data-k="${k}" aria-label="${STEP[k].t}"></button>`;
+      el.innerHTML = `<button class="hit" data-act="bottle" data-k="${k}" aria-label="${STEP[k].t}"></button>`;
       shelfEl.append(el);
+      const ready = Bottles.full(m.lk).then(o => { const hit = el.lastElementChild; if (o.amTop) { const t = document.createElement('span'); t.className = 'top'; t.append(copy(o.amTop), copy(o.pmTop, 'night')); el.insertBefore(t, hit); } const body = [copy(o.am), copy(o.pm, 'night')]; m.under ? body.forEach(c => el.insertBefore(c, hit)) : el.prepend(...body); }).catch(() => {});
       if (drop) {
         const t = hold + gap * i++; el.style.opacity = 0;
-        Promise.race([Promise.all($$('img', el).slice(0, 4).map(im => im.decode().catch(() => {}))), wait(900)]).then(() => {
+        Promise.race([ready, wait(5000)]).then(() => {
           el.style.opacity = '';
           el.animate(calm.matches ? [{opacity:0}, {opacity:1}] : [
             {opacity:0, transform:'translateY(-44px)', easing:'cubic-bezier(.45,0,.9,.55)'}, {opacity:1, offset:.3}, {transform:'translateY(0)', offset:.5, easing:'cubic-bezier(.23,1,.32,1)'},
@@ -232,15 +182,14 @@ function setShelf(keys, {drop = true, gap = 95, wait:hold = 0, room} = {}) {
     el.style.zIndex = 5 + keys.indexOf(k);
   }
 }
-const opened = k => { for (const el of $$('.v', shelfEl)) el.classList.toggle('open', el.dataset.k === k && !!M[k]?.top && k !== 'wash'); };
+const opened = k => { for (const el of $$('.v', shelfEl)) el.classList.toggle('open', el.dataset.k === k && LIFT.includes(el.dataset.s)); };
 /* the little thing each bottle does when you reach for it */
 function use(k) {
   const el = $(`.v[data-k=${k}]:not([data-gone])`, shelfEl); if (!el || calm.matches) return;
-  const top = $('.top', el), out = 'cubic-bezier(.23,1,.32,1)';
+  const top = $('.top', el), kind = el.dataset.s, out = 'cubic-bezier(.23,1,.32,1)';
   const drip = (x, y, d, fall) => { const s = document.createElement('i'); s.className = 'drop'; s.style.cssText = `left:${x}%;top:${y}%`; el.append(s); s.animate([{opacity:0, transform:'scale(.4)'}, {opacity:1, transform:'scale(1)', offset:.3}, {opacity:1, transform:`translateY(${fall * .85}px)`, offset:.88, easing:'ease-out'}, {opacity:0, transform:`translateY(${fall}px)`}], {duration:620, delay:d, easing:'cubic-bezier(.5,0,.9,.5)', fill:'backwards'}).onfinish = () => s.remove(); };
-  if (k === 'wash') { top.animate([{transform:'none'}, {transform:'translateY(4.4%)', offset:.36, easing:out}, {transform:'none'}], {duration:460, easing:out}); drip(17.2, 12.6, 130, 34); }
-  else if (k === 'treat') { el.classList.add('open'); }
-  else if (k === 'cream') el.classList.add('open');
+  if (PRESS.includes(kind) && top) { top.animate([{transform:'none'}, {transform:'translateY(3.6%)', offset:.36, easing:out}, {transform:'none'}], {duration:460, easing:out}); if (kind === 'pump') drip(17.2, 12.6, 130, 34); }
+  else if (LIFT.includes(kind)) el.classList.add('open');
   else if (k === 'rinse') el.animate([{transform:'none'}, {transform:'rotate(-1.1deg)', offset:.3}, {transform:'rotate(.8deg)', offset:.62}, {transform:'none'}], {duration:620, easing:'ease-in-out'});
   else el.animate([{transform:'none'}, {transform:'scale(.955,1.012)', offset:.34, easing:out}, {transform:'none'}], {duration:440, easing:out});
 }
@@ -313,7 +262,7 @@ function show(name, html, {full = false, cls = '', dx = 0, focus = true, tone = 
   if (focus) { const h = $('h1', p); if (h) { h.tabIndex = -1; h.focus({preventScroll:true}); } }
   return p;
 }
-const go = (name, o = {}) => { stopCam(); ({welcome, quiz, photo, result, today, ritual, done, shelf:shelfView, photos:photosView, ask:askView}[name])(o); };
+const go = (name, o = {}) => { stopCam(); ({welcome, quiz, photo, result, today, ritual, done, shelf:shelfView, photos:photosView, ask:askView, browse}[name])(o); };
 
 function welcome() {
   setShelf(['wash', 'treat', 'cream']); look('home', {vis:tall() + .02, ms:0}); opened();
@@ -328,7 +277,7 @@ function quiz({i = S.q || 0, back = false, first = false} = {}) {
   setShelf(q.shelf === 'own' ? (a.own || []).filter(k => k !== 'none') : q.shelf, {gap:70}); opened(); look(q.cam, {vis:app.clientHeight < 660 ? .27 : .32});
   const tick = `<span class="tick">${icon('check')}</span>`;
   const opts = q.tiles
-    ? `<div class="tiles">${q.o.slice(0, 3).map(([v, t]) => `<button class="tile" data-act="pick" data-v="${v}" aria-pressed="${got(v)}">${tickless(got(v), tick)}${pic(v, 88, 66)}<span>${t}</span></button>`).join('')}</div><div class="opts" style="margin-top:10px">${optRow(q.o[3], got, tick)}</div>`
+    ? `<div class="tiles">${q.o.slice(0, 3).map(([v, t]) => `<button class="tile" data-act="pick" data-v="${v}" aria-pressed="${got(v)}">${tickless(got(v), tick)}${pic(PLAIN[v], 88, 66)}<span>${t}</span></button>`).join('')}</div><div class="opts" style="margin-top:10px">${optRow(q.o[3], got, tick)}</div>`
     : `<div class="opts ${q.two ? 'two' : ''}">${q.o.map(o => optRow(o, got, tick)).join('')}</div>`;
   show('quiz', `<div class="qtop"><button class="icon" style="background:none" data-act="qback" aria-label="Back">${icon('back')}</button><div class="track"><i style="transform:scaleX(${(back ? i + 2 : i) / QUIZ.length})"></i></div><span class="count">${i + 1} of ${QUIZ.length}</span></div>
     <div><h1>${q.h}</h1>${q.help ? `<p class="help">${q.help}</p>` : ''}</div>${opts}${q.max ? `<div class="stack stick"><button class="btn" data-act="qnext" aria-disabled="${!(a[q.k] || []).length}"><span>Next</span></button></div>` : ''}`, {cls:'quiz', dx:first ? 0 : back ? -30 : 30});
@@ -468,7 +417,7 @@ function finishQuiz() { S.ready = true; S.sample = false; S.q = 0; S.resume = nu
 function result() {
   const P = plan(), b = bill(P), all = Object.keys(P), keys = all.length > 5 ? all.filter(k => k !== 'balm') : all; setShelf([], {}); opened(); look('home', {vis:tall(), ms:700});
   setTimeout(() => { if (view === 'result') setShelf(keys, {gap:150, room:3.62}); }, calm.matches ? 0 : 420);
-  const buy = b.n === 0 ? 'You already own all of it, so there’s nothing to buy.' : `${WORDS[b.n]} to buy, about $${b.sum}${b.open ? ' plus shave cream' : ''}.${b.own ? ` You already own the other ${b.own === 1 ? 'one' : WORDS[b.own].toLowerCase()}.` : ''}`;
+  const buy = b.n === 0 ? 'You already own all of it, so there’s nothing to buy.' : `${WORDS[b.n]} to buy, about $${b.sum}${b.open ? ' plus shave cream' : ''}, picked from ${Match.all.length} products.${b.own ? ` You already own the other ${b.own === 1 ? 'one' : WORDS[b.own].toLowerCase()}.` : ''}`;
   const extra = S.seen.filter(x => !(S.a.goals || []).includes(x)), photo = extra.length ? ` It also counts the ${list(extra.map(x => SEEN[x].toLowerCase()))} you confirmed.` : '';
   show('result', `<h1>Here’s your shelf</h1><p class="lead">${buy}${photo}</p><div class="stack"><button class="btn" data-act="tab" data-to="shelf"><span>See what and why</span></button><button class="btn text" data-act="tab" data-to="today">Go to ${timeNow === 'pm' ? 'tonight' : 'this morning'}</button></div>`);
 }
@@ -497,13 +446,19 @@ function today({quiet = false} = {}) {
 }
 
 /* ---- the routine, one bottle at a time ---- */
+function howTo(p) {
+  if (p.how) return p.how; const t = p.look.text, x = k => Match.has(p, k);
+  if (p.s === 'treat') { if (t.endsWith('pads')) return 'Wipe one pad over a clean, dry face. Keep clear of your eyes and lips.'; if (t === 'peel') return 'Follow the time on the label exactly, then rinse it off. Never leave it on longer.'; if (x('ret')) return 'A pea-sized amount over your whole dry face. Keep clear of your eyes and lips.'; if (x('bpo') || t === 'spot') return 'A thin layer where you break out. Let it dry before your cream.'; if (p.st > 1.5 && (x('bha') || x('gly') || x('aha'))) return 'Smooth a thin layer over your face and leave it on. Keep clear of your eyes.'; return 'Spread a few drops over your whole face, then give it a minute to sink in.'; }
+  if (p.s === 'wash') return p.look.s === 'bar' ? 'Work up a lather in wet hands, then small circles over your face and rinse.' : ['balm', 'oil'].includes(t) ? 'Massage it over a dry face, add water until it turns milky, then rinse.' : p.look.s === 'pump' ? STEP.wash.how : STEP.wash.how.replace('One pump', 'A small amount'); return STEP[p.s]?.how || {toner:'A few drops pressed onto clean skin, before anything else.', eye:'A tiny dab, tapped along the bone under your eye.', oil:'Press two or three drops over your cream at night.'}[p.s];
+}
+
 let R = {i:0, keys:[], time:'pm'};
 function ritual({i = 0, keep = false, back = false} = {}) {
   if (!keep) { R = {i:0, keys:steps(timeNow), time:timeNow, P:plan()}; }
   R.i = i; const k = R.keys[i], st = STEP[k], it = R.P[k], last = i === R.keys.length - 1;
   setShelf(R.keys, {drop:!keep}); look(k, {vis:tall(), ms:keep ? 760 : 950}); opened(k === 'wash' ? null : undefined);
   clearTimeout(R.act); R.act = setTimeout(() => view === 'ritual' && R.keys[R.i] === k && use(k), calm.matches ? 0 : keep ? 480 : 700);
-  let how = it?.pick.how && !it.own ? it.pick.how : st.how; if (k === 'wash' && S.a.shave === 'beard') how += ' Work it down to the skin under your beard.'; if (k === 'sun' && it?.pick.both && !it.own) how = 'This one is your moisturizer too. ' + how;
+  let how = it && !it.own ? howTo(it.pick) : st.how; if (k === 'wash' && S.a.shave === 'beard') how += ' Work it down to the skin under your beard.'; if (k === 'sun' && it?.pick.both && !it.own) how = 'This one is your moisturizer too. ' + how;
   const who = !it || k === 'rinse' ? '' : it.own ? '<p class="what" style="text-decoration:none">The one you already have</p>' : `<button class="what" data-act="info" data-k="${k}">${esc(it.pick.b)} ${esc(it.pick.n)}</button>`;
   show('ritual', `<div class="dots" role="img" aria-label="Step ${i + 1} of ${R.keys.length}">${R.keys.map((_, j) => `<i class="${j < i ? 'past' : j === i ? 'now' : ''}"></i>`).join('')}</div><h1>${st.t}</h1><div>${who}<p class="how">${how}</p></div>
     <div class="stack"><button class="btn ${st.secs ? 'fill' : ''}" style="--dur:${st.secs}s" data-act="step"><span>${last ? 'Finish' : 'Next: ' + STEP[R.keys[i + 1]].say}</span></button>${i ? '<button class="btn text" data-act="stepBack">Back a step</button>' : k === 'rinse' || !S.sample ? '' : ''}</div>`, {dx:keep ? (back ? -26 : 26) : 0});
@@ -521,25 +476,57 @@ function done() {
 }
 
 /* ---- shelf list ---- */
-function whenUsed(k) { const pm = ['wash', 'treat', 'cream', 'balm'].includes(k), am = k === 'sun' || k === 'shave' || (k === 'wash' && S.a.feel === 'oily') || (k === 'cream' && steps('am').includes('cream')); const n = plan()[k]?.pick.nights; return n ? 'Monday, Wednesday and Friday nights' : am && pm ? 'Morning and night' : am ? 'Morning' : 'Night'; }
+function whenUsed(k) { const pm = ['wash', 'treat', 'cream', 'balm'].includes(k), am = k === 'sun' || k === 'shave' || (k === 'wash' && S.a.feel === 'oily') || (k === 'cream' && steps('am').includes('cream')); const it = plan()[k], n = it && nights(it.pick); return n ? n.length === 1 ? 'Wednesday nights' : 'Monday, Wednesday and Friday nights' : am && pm ? 'Morning and night' : am ? 'Morning' : 'Night'; }
+const badge = p => { const m = board().get(p.id); return m ? `<span class="fit l${m.level}">${m.word}</span>` : ''; };
 function shelfView({focus = true} = {}) {
-  const P = plan(), b = bill(P);
+  const P = plan(), b = bill(P), noShave = ['most', 'some'].includes(S.a.shave) && !P.shave, old = Object.values(P).some(i => !i.own && i.pick.y);
   show('shelf', `<h1>Your shelf</h1><p class="lead">${b.n ? `${WORDS[b.n]} to buy, about $${b.sum}${b.open ? ' plus shave cream' : ''}.` : 'Nothing to buy.'}${b.own ? ` ${WORDS[b.own]} you already own.` : ''}</p>
-    <div class="prods">${Object.values(P).map(i => `<button class="prod" data-act="info" data-k="${i.slot}"><span class="thumb">${pic(i.slot, 94, 74)}</span><span><span class="use">${STEP[i.slot].t}, ${whenUsed(i.slot).replace(/^M(orning)/, 'm$1').replace(/^N/, 'n')}</span><h3>${i.own ? 'The one you have' : esc(i.pick.n)}</h3><p class="by">${i.own ? `When it runs out: ${esc(i.pick.b)} ${esc(i.pick.n)}` : `${esc(i.pick.b)}. ${price(i.pick)}`}</p></span></button>`).join('')}</div>
-    <p class="fine"><b>How these were picked.</b> Your answers choose from ${PRODUCTS.length} products we checked on brand and store pages on ${CHECKED}. No brand paid to be here. Prices move, so check before you buy.</p>
+    <div class="prods">${Object.values(P).map(i => `<button class="prod" data-act="info" data-k="${i.slot}"><span class="thumb">${pic(i.own ? {...PLAIN[i.slot], text:'yours'} : i.pick.look, 98, 74)}</span><span><span class="use">${STEP[i.slot].t}, ${whenUsed(i.slot).replace(/^M(orning)/, 'm$1').replace(/^N/, 'n')}</span><h3>${i.own ? 'The one you have' : esc(i.pick.n)}</h3><p class="by">${i.own ? `When it runs out: ${esc(i.pick.b)} ${esc(i.pick.n)}` : `${esc(i.pick.b)}. ${price(i.pick)}`}</p></span></button>`).join('')}</div>
+    ${noShave ? '<p class="tip">No shave cream on our list passes everything you asked to avoid, so we left it out.</p>' : ''}
+    <div class="stack"><button class="btn quiet" data-act="browse"><span>Browse all ${Match.all.length} products</span></button></div>
+    <p class="fine"><b>How these were picked.</b> We read each product’s ingredients against your answers. What counts for what follows a 2025 survey of 62 dermatologists. No brand paid to be here.${old ? ' Some prices are from 2023 or 2024 store lists, so check before you buy.' : ` Prices were checked on ${CHECKED}.`} The bottles are our own drawings in the right kind of container, so go by the name when you shop.</p>
     ${S.sample ? '<div class="stack"><button class="btn" data-act="start"><span>Make it mine</span></button></div>' : ''}`, {full:true, focus});
 }
-function info(k) {
-  const it = plan()[k]; if (!it) return; const p = it.pick, host = new URL(p.u).hostname.replace('www.', '');
-  const mind = [...(p.nights ? ['Start with three nights a week: Monday, Wednesday and Friday.'] : []), ...(p.mind || []), ...(it.own ? [] : ['New to you? Dab a little on your inner forearm twice a day for four to five days first.'])];
-  sheet(`<div class="hero">${pic(k, 180)}</div><p class="brand">${esc(p.b)}</p><h2>${esc(p.n)}</h2><p class="price">${price(p)}</p>
-    ${it.own ? '<p class="fine" style="margin-top:16px">You already have one of these. Use it up first, then come back to this pick.</p>' : ''}
-    <h3>Why it’s on your shelf</h3><p>${because(it)}</p>
-    <h3>How to use it</h3><p>${p.how || STEP[k].how}</p><h3>What’s in it</h3><p>${p.has}</p>
-    ${mind.length ? `<h3>Keep in mind</h3><p>${mind.join(' ')}</p>` : ''}
-    <a class="btn" href="${p.u}" target="_blank" rel="noopener"><span>See it at ${host}</span>${icon('out')}</a>
-    <button class="row plain" style="margin-top:12px;background:var(--sage)" role="switch" data-act="own" data-k="${k}" aria-checked="${it.own}"><span class="grow"><b>I already have ${STEP[k].t === 'Sunscreen' ? 'a sunscreen' : 'something like this'}</b></span><span class="sw"></span></button>
-    ${it.alts.length ? `<h3>Other good fits</h3><div class="alts" style="margin-top:10px">${it.alts.map(q => `<div class="alt"><div><b>${esc(q.b)} ${esc(q.n)}</b><small>${price(q)}</small></div><button data-act="swap" data-k="${k}" data-id="${q.id}" aria-label="Swap to ${esc(q.b)} ${esc(q.n)}">Swap</button></div>`).join('')}</div>` : ''}`, `${p.b} ${p.n}`);
+function card(p, it) {
+  const k = p.s, own = !!it?.own, n = nights(p), m = board().get(p.id), slotOn = plan()[k], mind = [...(n ? [n.length === 1 ? 'Once a week is plenty.' : 'Start with three nights a week: Monday, Wednesday and Friday.'] : []), ...new Set([...Match.watch(p, prof()).filter(x => !(n && x.startsWith('It can dry'))), ...(p.mind || [])]), ...(own ? [] : ['New to you? Dab a little on your inner forearm twice a day for four to five days first.'])];
+  const host = p.u ? new URL(p.u).hostname.replace('www.', '') : '';
+  sheet(`<div class="hero">${pic(p.look, 180)}</div><p class="brand">${esc(p.b)}</p><h2>${esc(p.n)}</h2><p class="price">${price(p)}</p><p style="margin-top:10px">${badge(p)}</p>
+    ${own ? '<p class="fine" style="margin-top:16px">You already have one of these. Use it up first, then come back to this pick.</p>' : ''}
+    ${m?.say ? `<h3>Why to skip it</h3><p>${esc(m.say)}.</p>` : `<h3>${it ? 'Why it’s on your shelf' : 'For your skin'}</h3><ul class="why">${reasons(p).map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul>`}
+    <h3>How to use it</h3><p>${esc(howTo(p))}</p>
+    <h3>What’s in it</h3><p id="inci">${esc(p.has || 'Loading the ingredient list')}</p>
+    <h3>Keep in mind</h3><p>${mind.map(esc).join(' ')}</p>
+    ${!it && slotOn ? `<button class="btn" data-act="swap" data-k="${k}" data-id="${p.id}" ${m?.say ? 'hidden' : ''}><span>Put it on my shelf</span></button>` : ''}
+    <a class="btn ${!it && slotOn && !m?.say ? 'soft' : ''}" href="${esc(p.u || seek(p))}" target="_blank" rel="noopener"><span>${p.u ? 'See it at ' + esc(host) : 'Find it in stores'}</span>${icon('out')}</a>
+    <a class="btn soft" href="${esc(seek(p, 1))}" target="_blank" rel="noopener"><span>Photos of the real one</span>${icon('out')}</a>
+    ${it ? `<button class="row plain" style="margin-top:12px;background:var(--sage)" role="switch" data-act="own" data-k="${k}" aria-checked="${own}"><span class="grow"><b>I already have ${k === 'sun' ? 'a sunscreen' : 'something like this'}</b></span><span class="sw"></span></button>` : ''}
+    ${it?.alts.length ? `<h3>Other good fits</h3><div class="alts" style="margin-top:10px">${it.alts.map(q => `<div class="alt">${pic(q.look, 58, 44)}<div><b>${esc(q.b)} ${esc(q.n)}</b><small>${price(q)}</small></div><button data-act="swap" data-k="${k}" data-id="${q.id}" aria-label="Swap to ${esc(q.b)} ${esc(q.n)}">Swap</button></div>`).join('')}</div>` : ''}`, `${p.b} ${p.n}`);
+  const el = $('#inci'); loadLists().then(() => { const L = Match.list(p.id); if (L) el.textContent = cap(L.map(w => w.split('\\')[0]).join(', ')) + '.'; else if (!p.has) el.textContent = 'We don’t have the full list. Check the label.'; });
+}
+let lists; const loadLists = () => lists ??= fetch('labels.json').then(r => r.json()).then(Match.learn).catch(() => { lists = null; });
+function info(k) { const it = plan()[k]; if (it) card(it.pick, it); }
+
+/* ---- every product ---- */
+const KINDS = [['', 'All'], ['wash', 'Face wash'], ['treat', 'Treatment'], ['cream', 'Moisturizer'], ['sun', 'Sunscreen'], ['toner', 'Toner'], ['eye', 'Eye cream'], ['oil', 'Face oil'], ['shave', 'Shave'], ['balm', 'Balm']];
+let B2 = {q:'', kind:'', n:0, rows:[]};
+function browse({keep = false} = {}) {
+  if (!keep) B2 = {q:'', kind:'', n:0, rows:[]};
+  show('browse', `<button class="btn text back" data-act="tab" data-to="shelf">${icon('back')}Your shelf</button><h1>Every product</h1><p class="lead">Best matches for ${S.sample ? 'the sample' : 'your'} skin first.</p>
+    <input class="find" id="find" type="search" placeholder="Search a brand or product" aria-label="Search a brand or product" autocomplete="off" enterkeyhint="search" value="${esc(B2.q)}">
+    <div class="kinds" role="group" aria-label="Kind">${KINDS.map(([k, t]) => `<button class="kind" data-act="kind" data-k="${k}" aria-pressed="${k === B2.kind}">${t}</button>`).join('')}</div>
+    <p class="tip" id="found" role="status"></p><div class="prods tight" id="rows"></div><div id="more" style="height:1px"></div>`, {full:true});
+  pane.addEventListener('scroll', () => { if (pane.scrollHeight - pane.scrollTop - pane.clientHeight < 900) more(); }, {passive:true}); sift();
+}
+const flat = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'.]/g, '');
+function sift() {
+  const words = flat(B2.q).split(/\s+/).filter(Boolean), m = board();
+  B2.rows = Match.all.filter(p => (!B2.kind || p.s === B2.kind) && words.every(w => (p._t ??= flat(p.b + ' ' + p.n)).includes(w))).sort((a, b) => (m.get(b.id).say ? 0 : 1) - (m.get(a.id).say ? 0 : 1) || m.get(b.id).level - m.get(a.id).level || (m.get(a.id).d ?? 99) - (m.get(b.id).d ?? 99)); B2.n = 0;
+  const rows = $('#rows'); rows.replaceChildren();
+  $('#found').textContent = B2.rows.length ? `${B2.rows.length} ${B2.rows.length === 1 ? 'product' : 'products'}` : /kate\s*spade/i.test(B2.q) ? 'Kate Spade makes bags, clothes and glasses, not skincare. Looking for Kate Somerville?' : `Nothing called “${B2.q}” here. Try a brand, or ask Dewey about it.`; more();
+}
+function more() {
+  const el = $('#rows'); if (!el || B2.n >= B2.rows.length) return; const m = board();
+  el.insertAdjacentHTML('beforeend', B2.rows.slice(B2.n, B2.n + 24).map(p => `<button class="prod" data-act="card" data-id="${p.id}"><span class="thumb">${pic(p.look, 78, 60)}</span><span><span class="use">${esc(p.b)}</span><h3>${esc(p.n)}</h3><p class="by">${price(p)}</p>${badge(p)}${m.get(p.id).say ? `<small class="no">${esc(m.get(p.id).say)}</small>` : ''}</span></button>`).join('')); B2.n += 24;
 }
 
 /* ---- photos ---- */
@@ -559,7 +546,7 @@ const aboutMe = () => { const a = S.a, P = plan(); return JSON.stringify({skin_b
 const RULES = () => `You are Dewey, a friendly bathroom mirror who helps people with skincare inside Facewise, a small routine app. Answer the person's question about their own routine. You are an AI: say so if they ask, and never claim to see them.
 How to write: plain, warm, direct. Under 90 words. Plain text only, no markdown, no headings, no lists with symbols. Lead with the answer.
 Be honest: if they don't need to buy anything, say so. One new product at a time. If a claim is uncertain, say so.
-Products: suggest only from this checked list, by exact name: ${PRODUCTS.map(p => `${p.b} ${p.n} (${p.s}${p.p ? ', about $' + p.p : ''})`).join('; ')}.
+Products: suggest only from this list of their best matches, by exact name. Prices marked old are from 2023 or 2024: ${['wash', 'treat', 'cream', 'sun', 'shave', 'balm', 'toner', 'eye'].flatMap(k => Match.rank(k, prof()).slice(0, 6).map(({p}) => `${p.b} ${p.n} (${k}${p.p ? `, about $${p.p}${p.y ? ' old' : ''}` : ''})`)).join('; ')}.
 Safety: you can't diagnose. For anything painful, spreading, bleeding, infected, or a spot that is changing, tell them to see a doctor. No retinoids during pregnancy. If they seem to be under 18, suggest checking with a parent or doctor before acids or retinol.
 If the question isn't about skin, shaving, sun protection or this routine, say in one sentence that you only cover those.
 Their answers and shelf: ${aboutMe()}`;
@@ -649,9 +636,10 @@ const acts = {
   tab(b) { shut(true); if (b.dataset.to !== view) go(b.dataset.to); },
   begin() { go('ritual'); }, step, stepBack() { ritual({i:R.i - 1, keep:true, back:true}); }, leave() { clearTimeout(R.act); go('today'); },
   bottle(b) { const k = b.dataset.k; if (['today', 'result', 'done'].includes(view) && k !== 'rinse') info(k); else { const el = b.closest('.v'); if (el.classList.contains('open')) el.classList.remove('open'); else use(k); } },
-  info(b) { info(b.dataset.k); }, shut() { shut(); }, reminders, you, ics,
+  info(b) { info(b.dataset.k); }, card(b) { const p = byId[b.dataset.id], it = plan()[p.s]; card(p, it?.pick === p ? it : null); }, browse() { shut(true); browse(); },
+  kind(b) { B2.kind = b.dataset.k; for (const x of $$('.kind', pane)) x.setAttribute('aria-pressed', x === b); sift(); }, shut() { shut(); }, reminders, you, ics,
   own(b) { const k = b.dataset.k, s = new Set((S.a.own || []).filter(x => x !== 'none')); s.has(k) ? s.delete(k) : s.add(k); S.a.own = [...s]; save(); b.setAttribute('aria-checked', s.has(k)); refresh(); },
-  swap(b) { S.swaps[b.dataset.k] = b.dataset.id; save(); const p = byId[b.dataset.id]; refresh(); info(b.dataset.k); say(`Swapped to ${p.b} ${p.n}`); },
+  swap(b) { S.swaps[b.dataset.k] = b.dataset.id; save(); const p = byId[b.dataset.id]; refresh(); info(b.dataset.k); $('.sheet .in')?.scrollTo(0, 0); say(`Swapped to ${p.b} ${p.n}`); },
   shaveToday(b) { const on = b.getAttribute('aria-checked') !== 'true'; S.shaveOn[dayKey()] = on; save(); today({quiet:true}); $('[data-act=shaveToday]', pane)?.focus({preventScroll:true}); },
   mirror() { go('photo'); }, photo() { go('photo', {from:'photos'}); }, camOpen, retake() { setPh('intro'); }, lookNow, lookStop() { const c = looking; looking = null; c?.abort(); setPh('review'); },
   camSnap() { const v = $('.pillbox video', pane); if (v?.videoWidth) takeFrom(v, v.videoWidth, v.videoHeight, true); },
@@ -662,9 +650,12 @@ const acts = {
   chip(b) { ask(b.textContent); }, clearChat() { S.chat = []; save(); drawChat(); }
 };
 const refresh = () => { if (view === 'today') today({quiet:true}); else if (view === 'shelf') { const y = pane.scrollTop; shelfView({focus:false}); pane.scrollTop = y; } else if (view === 'result') result(); };
+/* the space over the shelf belongs to the scroller, so a swipe there scrolls; a tap goes through to the bottle behind it */
+document.addEventListener('click', e => { if (!e.target.classList?.contains('gap') || stage.inert) return; document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches('.hit,.hot') && stage.contains(x))?.click(); });
+stage.addEventListener('wheel', e => { if (wide.matches) pane?.scrollBy(0, e.deltaY); }, {passive:true});
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.closest('.out')) return; acts[b.dataset.act]?.(b, e); });
 document.addEventListener('change', e => { const t = e.target; if (t.id === 'snapfile' || t.id === 'libfile') { fromFile(t.files[0]); t.value = ''; } if (/^t_/.test(t.id) && t.value) { S.times[{t_am:'am', t_pm:'pm', t_ph:'photo'}[t.id]] = t.id === 't_ph' ? +t.value : t.value; save(); glinks(); if (view === 'today') today({quiet:true}); } });
-document.addEventListener('input', e => { if (e.target.id === 'cmp') e.target.closest('.cmp').style.setProperty('--x', e.target.value + '%'); if (e.target.id === 'draft') { S.draft = e.target.value; grow(e.target); save(); } });
+document.addEventListener('input', e => { if (e.target.id === 'find') { B2.q = e.target.value.trim(); sift(); } if (e.target.id === 'cmp') e.target.closest('.cmp').style.setProperty('--x', e.target.value + '%'); if (e.target.id === 'draft') { S.draft = e.target.value; grow(e.target); save(); } });
 document.addEventListener('submit', e => { if (e.target.id === 'compose') { e.preventDefault(); asking ? asking.abort() : ask($('#draft').value); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (open) shut(); else if (view === 'ritual') acts.leave(); else if (view === 'photo') acts.photoClose(); }
@@ -675,8 +666,10 @@ const room = new ResizeObserver(() => { const p = $('.cam .pillbox', pane || doc
 document.addEventListener('visibilitychange', () => { if (document.hidden && ph.state === 'live' && view === 'photo') { stopCam(); setPh('intro'); } });
 
 /* ================= start ================= */
-function boot(d) {
-  load(d?.v ? d : null); setTime(timeNow, true);
+async function boot(d) {
+  load(d?.v ? d : null);
+  for (let i = 0; !Match.ready && i < 3; i++) { try { Match.load(await (await fetch('products.json')).json()); } catch { await wait(600 * (i + 1)); } }
+  if (!Match.ready) { stage.classList.add('ready'); return show('welcome', '<h1>The product list didn’t load</h1><p class="lead">Check your connection, then reload the page.</p>'); } setTime(timeNow, true);
   const first = $(timeNow === 'pm' ? '.bg.night' : '.bg'); Promise.race([first.decode().catch(() => {}), wait(1600)]).then(() => stage.classList.add('ready'));
   if (S.resume?.view === 'photo') go('photo', {from:S.resume.from}); else if (S.ready) go(Date.now() - (S.lastAt || 0) < 6e5 && S.last || 'today', {quiet:true}); else if (S.q > 0) quiz({i:Math.min(S.q, QUIZ.length - 1), first:true}); else welcome();
   self.claude?.use?.('ui').catch(() => {});

@@ -31,7 +31,9 @@ The photo check and the chat use Claude through `window.claude`, which only exis
 | `qa/` | Browser tests: full click-through, screen sizes, edge cases, picker checks |
 | `build.py` | Packs the site into one page for Claude |
 
-Pictures are rendered with `pip install bpy` (Blender as a Python package). `python3 render/scene.py am 220 56 out.png` draws the morning room.
+Pictures are rendered with `pip install bpy` (Blender as a Python package). The product list is built with `cd catalog && python3 mk_checked.py && python3 build.py` and saved as `site/products.json` and `site/labels.json`. The bottles are our own generic designs in the right kind of container, not copies of each brand's packaging.
+
+`python3 render/scene.py am 220 56 out.png` draws the morning room.
 
 ## Not medical advice
 

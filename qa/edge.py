@@ -10,7 +10,7 @@ with sync_playwright() as p:
     def shot(pg,n,ms=900): pg.wait_for_timeout(ms); pg.screenshot(path=Q+n+'.png'); names.append(n)
     # 1 no Claude, no camera, tapping real things on the shelf
     pg=page(b,extra="delete window.claude;navigator.mediaDevices.getUserMedia=()=>Promise.reject(Object.assign(new Error('no'),{name:'NotAllowedError'}))",timezone_id='America/New_York'); pg.goto(U); pg.wait_for_timeout(1700)
-    pg.click('.v[data-k=cream] .hit'); shot(pg,'e1',600); pg.click('#lamp'); shot(pg,'e2',1100); pg.click('#lamp')
+    pg.click('.v[data-k=cream] .hit',force=True); shot(pg,'e1',600); pg.click('#lamp',force=True); shot(pg,'e2',1100); pg.click('#lamp',force=True)
     pg.click('[data-act=start]'); pg.wait_for_timeout(900)
     for v in ('dry','often'): pg.click(f'[data-v={v}]'); pg.wait_for_timeout(1200)
     pg.reload(); pg.wait_for_timeout(1500); print('resumed at', pg.inner_text('.count'))
