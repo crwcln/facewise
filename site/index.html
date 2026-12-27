@@ -86,7 +86,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .dwface img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 
 .bar{will-change:transform;position:absolute;z-index:6;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--top) + 12px) 20px 0;pointer-events:none;transition:opacity .25s ease}
-.bar>*{pointer-events:auto}
+.bar>*{pointer-events:auto}.bar .logo{pointer-events:none}
 .logo b{font-weight:inherit}
 /* on the shelf, Dewey is the mirror itself, so the header is just the name */
 [data-view=welcome] .logo .mark,[data-view=today] .logo .mark,[data-view=result] .logo .mark,[data-view=done] .logo .mark,[data-view=boot] .logo .mark{display:none}
@@ -105,9 +105,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 [data-view=browse] .time,[data-view=shelf] .time,[data-view=photos] .time,[data-view=ask] .time{visibility:hidden}
 
 /* ---------- content that sits under (and scrolls over) the shelf ---------- */
-.pane{position:absolute;z-index:4;inset:0;overflow-y:auto;overscroll-behavior:contain;pointer-events:none;scrollbar-width:none}
+.pane{position:absolute;z-index:4;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .pane::-webkit-scrollbar{display:none}
-.pane>*{pointer-events:auto}
 .gap{height:var(--sv)}
 .body{position:relative;min-height:calc(100% - var(--sv));padding:2px 24px calc(40px + var(--bot));background:var(--page)}
 .body::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:46px;background:linear-gradient(to top,var(--page),color-mix(in srgb,var(--page) 0%,transparent));pointer-events:none}
@@ -214,7 +213,7 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
 .fit{display:inline-block;margin-top:7px;padding:4px 11px;border-radius:12px;font-weight:600;font-size:14px;line-height:1.3;background:rgba(112,66,90,.08)}.fit.l3{background:var(--apricot)}.fit.l2{background:var(--apricot-soft)}.fit.l1{background:var(--sage)}
 .no{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--ink-2)}
 .find{display:block;width:100%;height:54px;margin-top:18px;padding:0 20px;border:0;border-radius:27px;background:var(--card);box-shadow:0 0 0 1px var(--hair);-webkit-appearance:none;appearance:none}.find::placeholder{color:var(--ink-2);opacity:1}
-.kinds{display:flex;gap:8px;margin:14px -24px 0;padding:2px 24px 4px;overflow-x:auto;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
+.kinds{display:flex;gap:8px;margin:14px -24px 0;padding:2px 24px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
 .kind{flex:none;min-height:44px;padding:0 17px;border-radius:22px;background:var(--sage);font-weight:500}.kind[aria-pressed=true]{background:var(--apricot);font-weight:600}
 .btn.back{width:auto;justify-content:flex-start;padding:0 8px 0 0;margin:-14px 0 4px -6px;text-decoration:none;gap:4px}
 .why{display:grid;gap:8px}.why li{display:flex;gap:10px}.why svg{width:19px;height:19px;margin-top:3px}
@@ -255,7 +254,7 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .cmp:focus-within .pillbox{outline:2.5px solid var(--ink);outline-offset:3px}
 .ends{display:flex;justify-content:space-between;width:min(100%,300px);margin:12px auto 0;font-size:15px;color:var(--ink-2)}
-.film{display:flex;gap:10px;margin:24px -24px 0;padding:0 24px 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.film{display:flex;gap:10px;margin:24px -24px 0;padding:0 24px 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
 .film li{flex:0 0 76px;scroll-snap-align:start;font-size:14px;color:var(--ink-2);text-align:center}
 .film img{display:block;width:76px;height:106px;margin-bottom:6px;border-radius:38px;object-fit:cover}
 .empty{display:grid;justify-items:center;text-align:center;margin-top:26px}

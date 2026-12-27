@@ -660,7 +660,17 @@ const acts = {
 };
 const refresh = () => { if (view === 'today') today({quiet:true}); else if (view === 'shelf') { const y = pane.scrollTop; shelfView({focus:false}); pane.scrollTop = y; } else if (view === 'result') result(); };
 /* the space over the shelf belongs to the scroller, so a swipe there scrolls; a tap goes through to the bottle behind it */
-document.addEventListener('click', e => { if (!e.target.classList?.contains('gap') || stage.inert) return; document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches('.hit,.hot') && stage.contains(x))?.click(); });
+document.addEventListener('click', e => { if (!e.target.classList?.contains('gap') && e.target !== pane || stage.inert) return; document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches('.hit,.hot') && stage.contains(x))?.click(); });
+/* bars float over the scroller, so a swipe that starts on one is handed on, with a little glide at the end */
+let glide = 0; const FLOAT = '.tabs,.compose button,.time,.sheet .x';
+document.addEventListener('touchstart', e => {
+  cancelAnimationFrame(glide); const bar = e.target.closest?.(FLOAT); if (!bar || e.touches.length > 1) return;
+  const from = e.target, box = bar.closest('.sheet') ? $('.sheet .in') : pane; if (!box) return; const y0 = e.touches[0].clientY; let y = y0, t = e.timeStamp, v = 0, moved = false;
+  const move = m => { const q = m.touches[0].clientY; if (!moved && Math.abs(q - y0) < 8) return; moved = true; if (m.cancelable) m.preventDefault(); const d = y - q; box.scrollTop += d; v = .7 * d / Math.max(1, m.timeStamp - t) + .3 * v; y = q; t = m.timeStamp; };
+  const end = m => { from.removeEventListener('touchmove', move); from.removeEventListener('touchend', end); from.removeEventListener('touchcancel', end); if (!moved) return; if (m.cancelable) m.preventDefault(); if (m.timeStamp - t > 80 || calm.matches) return;
+    let was = performance.now(); const run = n => { const dt = Math.min(40, n - was); was = n; box.scrollTop += v * dt; v *= Math.exp(-dt / 325); if (Math.abs(v) > .02) glide = requestAnimationFrame(run); }; glide = requestAnimationFrame(run); };
+  from.addEventListener('touchmove', move, {passive:false}); from.addEventListener('touchend', end); from.addEventListener('touchcancel', end);
+}, {passive:true});
 stage.addEventListener('wheel', e => { if (wide.matches) pane?.scrollBy(0, e.deltaY); }, {passive:true});
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.closest('.out')) return; acts[b.dataset.act]?.(b, e); });
 document.addEventListener('change', e => { const t = e.target; if (t.id === 'packfile') { addPack(t.dataset.id, t.files[0]); t.value = ''; } if (t.id === 'snapfile' || t.id === 'libfile') { fromFile(t.files[0]); t.value = ''; } if (/^t_/.test(t.id) && t.value) { S.times[{t_am:'am', t_pm:'pm', t_ph:'photo'}[t.id]] = t.id === 't_ph' ? +t.value : t.value; save(); glinks(); if (view === 'today') today({quiet:true}); } });
