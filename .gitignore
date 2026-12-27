@@ -1,0 +1,18 @@
+# downloaded datasets (each has its own license, see README) and working files
+data/
+fonts/
+dist/
+qa/*.png
+qa/shots/
+render/out/
+render/mas/
+render/*.png
+render/*.log
+logo/*.html
+logo/*.png
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.env
+.taste-skill/
