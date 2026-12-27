@@ -197,12 +197,12 @@ function use(k) {
 
 /* camera */
 let shot = {on:'home', vis:.55};
-const tall = () => app.clientHeight >= 660 || wide.matches ? .55 : .46;
+const tall = () => wide.matches || app.clientHeight >= 700 ? .55 : app.clientHeight >= 580 ? .51 : .46;
 const stageBox = () => ({w:stage.clientWidth, h:stage.clientHeight, vis:wide.matches ? stage.clientHeight : app.clientHeight * shot.vis});
 function frame(on) {
   const b = stageBox(), min = b.vis / ROOM.h; let U, X, Y, x, v;
   if (on === 'mirror') { U = pillW() / 1.5; x = 0; v = 2.291; X = b.w / 2; Y = pillY(); return {U, X, Y, x, v, loose:1}; }
-  if (on === 'home') { U = Math.max(b.w / (wide.matches ? 5 : 4), b.vis / 4.4, min); x = 0; v = b.vis / U < 3.5 ? -.26 : -.55; X = b.w / 2; Y = b.vis; }
+  if (on === 'home') { /* step back far enough to keep the whole mirror in the picture, except in the quiz where the shelf is a strip */ const fit = !wide.matches && b.vis >= 230 && view !== 'quiz'; U = Math.max(fit ? Math.min(b.w / 4, b.vis / 3.86) : b.w / (wide.matches ? 5 : 4), b.vis / 4.4, min, b.w / 7.4); x = 0; v = b.vis / U < 3.95 ? -.26 : -.55; X = b.w / 2; Y = b.vis; }
   else { const m = M[on]; U = Math.max(Math.min(b.vis * (wide.matches ? .5 : .68) / m.vis, b.w * .5 / m.gw, 330), b.vis / 3.6, min); x = at[on]; v = ROOM.base; X = b.w / 2; Y = b.vis * (wide.matches ? .72 : .86); }
   return {U, X, Y, x, v};
 }
@@ -219,10 +219,12 @@ place($('#lamp'), 1.08, 2.24, -.05, 1.3); place($('#mirror'), -.87, .87, 1.15, 3
 $('#bub').style.cssText = `left:${(.84 + ROOM.w / 2) * PX}px;bottom:${(2.0 - ROOM.v1 + ROOM.h) * PX}px`;
 const pillW = () => Math.round(Math.min(app.clientWidth * .6, app.clientHeight * .31, 280)), pillY = () => { const p = $('.pillbox'); return p ? p.getBoundingClientRect().top - app.getBoundingClientRect().top + p.offsetHeight / 2 : app.clientHeight * .3; };
 
+/* the browser's own bars take the page's colour, so there is no seam above or below */
+function tint() { const c = view === 'photo' || view === 'photos' ? '#F7F7F7' : timeNow === 'pm' ? '#FFEADF' : '#FFF3EB'; document.documentElement.style.background = document.body.style.background = c; $('meta[name=theme-color]').content = c; }
 function setTime(t, quiet) {
   timeNow = t; app.dataset.time = t; $('#time').setAttribute('aria-checked', t === 'pm');
   $('#lamp').setAttribute('aria-label', t === 'pm' ? 'Turn the lamp off and show the morning' : 'Turn the lamp on and show the night'); $('#tabicon').setAttribute('href', t === 'pm' ? '#i-moon' : '#i-sun');
-  if (!quiet) say(t === 'pm' ? 'Night' : 'Morning');
+  tint(); if (!quiet) say(t === 'pm' ? 'Night' : 'Morning');
 }
 
 /* ================= Dewey: the mirror on the wall ================= */
@@ -258,7 +260,7 @@ function show(name, html, {full = false, cls = '', dx = 0, focus = true, tone = 
   panes.append(p); if (full && !cls.includes('cam')) p.animate([{opacity:0}, {opacity:1}], {duration:calm.matches ? 80 : 200, easing:'ease-out'});
   pane = p; view = name; stage.inert = full; if (TABS.includes(name)) { S.last = name; S.lastAt = Date.now(); save(); } app.dataset.view = name; app.classList.toggle('has-tabs', TABS.includes(name));
   for (const b of $$('.tabs button')) b.dataset.to === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
-  dewey(name);
+  dewey(name); tint();
   $('#mirror').style.pointerEvents = name === 'today' ? '' : 'none'; $('#mirror').tabIndex = name === 'today' ? 0 : -1;
   if (focus) { const h = $('h1', p); if (h) { h.tabIndex = -1; h.focus({preventScroll:true}); } }
   return p;
@@ -266,7 +268,7 @@ function show(name, html, {full = false, cls = '', dx = 0, focus = true, tone = 
 const go = (name, o = {}) => { stopCam(); ({welcome, quiz, photo, result, today, ritual, done, shelf:shelfView, photos:photosView, ask:askView, browse}[name])(o); };
 
 function welcome() {
-  setShelf(['wash', 'treat', 'cream']); look('home', {vis:tall() + .02, ms:0}); opened();
+  view = 'welcome'; setShelf(['wash', 'treat', 'cream']); look('home', {vis:tall(), ms:0}); opened();
   show('welcome', `<h1>Know what suits your face</h1>
     <p class="lead">Seven quick questions and one photo. You get a short morning and night routine with real products, and a reason for each one.</p>
     <div class="stack"><button class="btn" data-act="start"><span>Build my routine</span></button><button class="btn text" data-act="sample">Look around first</button></div>`, {focus:false});
