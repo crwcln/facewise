@@ -18,6 +18,11 @@
 "ff": 1,
 "kw": "oily",
 "q": 1.0,
+"like": [
+"D",
+"La Roche-Posay",
+"Toleriane Purifying Foaming Cleanser \\(6"
+],
 "u": "https://www.laroche-posay.us/our-products/face/face-wash/toleriane-purifying-foaming-face-wash-tolerianepurifyingfoamingfacialwash.html"
 },
 {
@@ -79,6 +84,7 @@
 "ff": 1,
 "kw": "gentle calm",
 "q": 1.0,
+"nn": 1,
 "u": "https://www.vanicream.com/product/vanicream-facial-cleanser"
 },
 {
@@ -96,7 +102,6 @@
 },
 "why": "It’s a wash with benzoyl peroxide, which kills the bacteria behind red pimples. The 4% version is the gentler one.",
 "has": "Benzoyl peroxide 4%",
-"ff": 1,
 "q": 1.05,
 "how": "Massage it in, leave it on for a minute, then rinse well. Start once a day.",
 "mind": [
@@ -178,12 +183,10 @@
 "sh": "pump",
 "l": "gel",
 "f": {
-"nia": 5,
-"pan": 7,
 "glyc": 2
 },
 "why": "It’s a light foaming cleanser for combination to oily skin.",
-"has": "Glycerin, panthenol, niacinamide",
+"has": "A gentle foaming base",
 "kw": "oily gentle",
 "q": 0.8
 },
@@ -306,6 +309,11 @@
 "ff": 1,
 "q": 1.0,
 "how": "Spread a few drops over your whole face, then give it a minute to sink in.",
+"like": [
+"S",
+"P427417",
+""
+],
 "u": "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html"
 },
 {
@@ -334,6 +342,11 @@
 "Allergic to salicylates, like aspirin? Ask a doctor first.",
 "Wear sunscreen the next day."
 ],
+"like": [
+"S",
+"P469502",
+""
+],
 "u": "https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201-2010.html"
 },
 {
@@ -356,6 +369,11 @@
 "how": "Spread a thin layer over your whole face, before your cream.",
 "mind": [
 "If it stings or burns, rinse it off and stop."
+],
+"like": [
+"S",
+"P427411",
+""
 ],
 "u": "https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html"
 },
@@ -401,7 +419,7 @@
 "sh": "drop",
 "l": "hydra",
 "f": {
-"ha": 6,
+"ha": 12,
 "glyc": 2
 },
 "why": "It’s a light serum that adds water, for skin that feels tight. No fragrance.",
@@ -466,6 +484,11 @@
 "ff": 1,
 "q": 1.05,
 "kw": "matte oil-free light",
+"like": [
+"D",
+"La Roche-Posay",
+"Double Repair Matte Moisturizer"
+],
 "u": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-matte-face-moisturizer-for-oily-skin-3337875782999.html"
 },
 {
@@ -533,6 +556,7 @@
 "ff": 1,
 "q": 1.05,
 "kw": "calm lotion ceramide",
+"nn": 1,
 "u": "https://www.vanicream.com/product/vanicream-daily-facial-moisturizer"
 },
 {
@@ -554,6 +578,11 @@
 "ff": 1,
 "q": 1.15,
 "kw": "calm",
+"like": [
+"D",
+"La Roche-Posay",
+"^(?!.*UV).*Double Repair Face Moisturizer \\(2"
+],
 "u": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-face-moisturizer-tolerianedoublerepair.html"
 },
 {
@@ -567,7 +596,6 @@
 "l": "redness",
 "f": {
 "oat": 4,
-"cen": 8,
 "glyc": 1
 },
 "why": "It’s an oat cream made for skin that turns red. No fragrance.",
@@ -587,13 +615,10 @@
 "sh": "jar",
 "l": "night",
 "f": {
-"nia": 6,
-"all": 7,
-"lic": 9,
 "glyc": 2
 },
 "why": "It’s a fragrance-free night cream for sensitive skin that flushes.",
-"has": "Glycerin, soothing plant extracts",
+"has": "A soothing cream base",
 "ff": 1,
 "q": 0.75,
 "kw": "redness calm"
@@ -608,11 +633,11 @@
 "sh": "jar",
 "l": "water|gel",
 "f": {
-"ha": 3,
+"ha": 9,
 "glyc": 2
 },
 "why": "It’s a water gel, so it hydrates without weight.",
-"has": "Hyaluronic acid",
+"has": "A water-gel base",
 "q": 0.7,
 "kw": "water gel light hyaluronic"
 },
@@ -697,8 +722,6 @@
 "sh": "slim",
 "l": "gel",
 "f": {
-"nia": 7,
-"zinc": 9,
 "glyc": 2
 },
 "why": "It’s a light gel for oily and combination skin. No fragrance.",
@@ -722,7 +745,6 @@
 "sh": "jar",
 "l": "water|cream",
 "f": {
-"ha": 8,
 "glyc": 2
 },
 "why": "It’s a water cream that sinks in fast. No fragrance.",
@@ -782,6 +804,11 @@
 "spf": 30,
 "q": 1.15,
 "kw": "cream",
+"like": [
+"D",
+"La Roche-Posay",
+"Double Repair Face Moisturizer UV"
+],
 "u": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-facial-moisturizer-with-spf-tolerianedoublerepairuvspf30.html"
 },
 {
@@ -808,6 +835,7 @@
 "mind": [
 "Mineral sunscreens can look pale on deeper skin. Test a little on your jaw first."
 ],
+"nn": 1,
 "u": "https://www.vanicream.com/face-products"
 },
 {
@@ -859,6 +887,11 @@
 "kw": "oil-free light calm",
 "mind": [
 "EltaMD says it works best on fair to medium skin. There’s a deep-tinted version for darker skin."
+],
+"like": [
+"D",
+"EltaMD",
+"UV Clear Broad-Spectrum SPF 46 \\(1"
 ],
 "u": "https://eltamd.com/products/uv-clear-broad-spectrum-spf-46"
 },
@@ -978,6 +1011,11 @@
 "has": "Snail secretion filtrate, hyaluronic acid",
 "q": 0.9,
 "kw": "hydrating essence",
+"like": [
+"D",
+"COSRX",
+"Snail 96"
+],
 "u": "https://www.ulta.com/p/advanced-snail-96-mucin-power-essence-xlsImpprod15641052?sku=2504912"
 },
 {
@@ -989,9 +1027,7 @@
 "sz": "55 ml",
 "sh": "spray",
 "l": "mist",
-"f": {
-"nia": 6
-},
+"f": {},
 "why": "It’s a light mist for freshening up. No fragrance.",
 "has": "B vitamins",
 "ff": 1,
@@ -1067,6 +1103,7 @@
 "ff": 1,
 "q": 1.1,
 "kw": "calm",
+"nn": 1,
 "u": "https://www.vanicream.com/product/vanicream-shave-cream"
 },
 {

@@ -3,7 +3,7 @@ import sys, json, math, re, collections, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pool import sephora, dermstore, BAD
 from inci import analyse, COM, split
-from hand import CHECKED, DERM, SHAPE, NAME, LABEL, GONE, BRANDS, PAINT, SLOTFIX, DROP, FFCLAIM
+from hand import FORCE, RECHECK, SPARE, CHECKED, DERM, SHAPE, NAME, LABEL, GONE, BRANDS, PAINT, SLOTFIX, DROP, FFCLAIM
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 STRONG_CLOG = {'isopropyl myristate','isopropyl palmitate','isopropyl isostearate','myristyl myristate','cocos nucifera oil','coconut oil','theobroma cacao seed butter','lauric acid','triticum vulgare germ oil','ethylhexyl palmitate','octyldodecyl myristate','isostearyl isostearate','elaeis guineensis oil','ppg-2 myristyl ether propionate','myristyl lactate','oleyl alcohol'}
 has = lambda F, k: k in F
@@ -71,7 +71,7 @@ def features(F, slot, name, L):
     f['ri'] = max(-2, min(2, r))
     return f
 
-TYPE = [(r'\bbalm|butter cleanser|makeup-melting', 'balm'), (r'\bbar\b|soap\b(?!.*liquid)', 'bar'), (r'oil', 'oil'), (r'micellar|cleansing water|h2o', 'micellar'), (r'powder|microfoliant|superfoliant|milkfoliant|rice polish', 'powder'), (r'foam|mousse|frothy|whipped', 'foam'), (r'milk|milky|lotion', 'milk'), (r'cream|creme|crème', 'cream'), (r'jelly', 'jelly'), (r'scrub|polish|exfoliat', 'scrub'), (r'gel', 'gel')]
+TYPE = [(r'\bbalm|butter cleanser|makeup-melting', 'balm'), (r'\bbar\b|soap\b(?!.*liquid)', 'bar'), (r'\boil\b(?!.?(control|free))', 'oil'), (r'micellar|cleansing water|h2o', 'micellar'), (r'powder|microfoliant|superfoliant|milkfoliant|rice polish', 'powder'), (r'foam|mousse|frothy|whipped', 'foam'), (r'milk|milky|lotion', 'milk'), (r'cream|creme|crème', 'cream'), (r'jelly', 'jelly'), (r'scrub|polish|exfoliat', 'scrub'), (r'gel', 'gel')]
 def kind(slot, nm):
     for rx, k in TYPE:
         if re.search(rx, nm): return k
@@ -131,18 +131,36 @@ def shape_of(slot, b, nm, key):
 
 def tidy(b, n, key):
     if key in NAME: return NAME[key]
-    n = re.sub(r'[®™*]|\u2120', '', n); n = re.sub(re.escape(b), '', n, flags=re.I); n = re.sub(r'\([^)]*\)', '', n); n = re.sub(r'\s+\d+(\.\d+)?\s*(ml|oz|g|fl).*$', '', n, flags=re.I); n = re.sub(r'\s+', ' ', n).strip(' -,.:')
+    n = re.sub(r'[®™*]|\u2120', '', n); n = re.sub(re.escape(b), '', n, flags=re.I); n = re.sub(r'\([^)]*\)', '', n); n = re.sub(r'\s+\d+(\.\d+)?\s*(ml|oz|g|fl).*$', '', n, flags=re.I); n = re.sub(r'\s*\|.*$', '', n); n = re.sub(r'\bBroad[ -]Spectrum\b|\bPA\s?\++|,? Oil-Free(?= Sunscreen)|\bRefillable\b|\bAnti-Aging\b(?= )|\bFace(?= (Moisturizer|Sunscreen|Serum|Cream)\b)', '', n, flags=re.I); n = re.sub(r'\s+', ' ', n).strip(' -,.:')
     if len(n) > 44: n = re.split(r' with | for | - |, ', n)[0].strip()
     if len(n) > 52: n = n[:52].rsplit(' ', 1)[0]
+    n = re.sub(r'(:? (For [\w ]+)? ?&|:? Protect \+| [&+]| and| for)$', '', n).strip(' :,-')
     return n
 def prior(x):
     if x['src'] == 'S': m = (4.22 * 160 + x['rate'] * x['rev']) / (160 + x['rev']); return round(max(-1, min(1, (m - 4.22) * 2.4)) + min(.25, math.log10(1 + x['rev']) * .06), 2)
     return 0.1
-FLAGS = ['fr', 'eo', 'al', 'ment', 'wh', 'sls', 'nia', 'ret', 'bak', 'bha', 'aha', 'pha', 'bpo', 'sul', 'aze', 'vc', 'txa', 'koj', 'arb', 'cer', 'ha', 'pet', 'pep', 'zno', 'tio', 'iron', 'chem', 'nut', 'coco', 'soy', 'wheat', 'milk', 'bee', 'lan', 'pg', 'para', 'mi', 'fish', 'snail', 'clog', 'scrub', 'clay', 'cen', 'sq', 'ur', 'lic', 'oat', 'shea', 'dim', 'glyc']
+FLAGS = ['fr', 'eo', 'al', 'ment', 'wh', 'sls', 'nia', 'ret', 'bak', 'bha', 'aha', 'pha', 'bpo', 'sul', 'aze', 'vc', 'txa', 'koj', 'arb', 'cer', 'ha', 'pet', 'pep', 'zno', 'tio', 'iron', 'chem', 'nut', 'coco', 'soy', 'wheat', 'milk', 'bee', 'lan', 'pg', 'para', 'mi', 'fish', 'snail', 'clog', 'scrub', 'clay', 'cen', 'ur', 'lic', 'oat', 'shea', 'adap', 'gly']
+def by_name(F, n):
+    """an active in the product's name counts even when the store's list leaves it out"""
+    n = n.lower()
+    for k, rx in (('bha', r'\bbha\b|salicylic'), ('retol', r'retinol(?!.{0,3}alternative)(?<!alternative)'), ('nia', r'niacinamide'), ('lac', r'lactic acid'), ('gly', r'glycolic'), ('aze', r'azelaic'), ('bpo', r'benzoyl peroxide|\bbpo\b'), ('adap', r'adapalene'), ('txa', r'tranexamic|\btxa\b'), ('man', r'mandelic')):
+        if k not in F and re.search(rx, n) and not (k == 'retol' and re.search(r'retinol.alternative|alternative', n)) and not (k in F): F[k] = 3
+    if not any(k in F for k in ('vcl', 'vcd')) and re.search(r'vitamin.?c\b(?!.*alternative)', n): F['vcd'] = 4
+    return F
 def flags(F, L, slot):
     s = {k for k in FLAGS if k in F}; s |= {'ret'} if any(k in F for k in ('adap', 'retal', 'retol', 'hpr', 'rest')) else set(); s |= {'aha'} if any(k in F and F[k] <= 14 for k in ('gly', 'lac', 'man')) else set(); s |= {'vc'} if 'vcl' in F or 'vcd' in F else set()
     s.discard('clog'); s |= {'clog'} if slot != 'wash' and any(x in STRONG_CLOG for x in L[:9]) else set(); s.discard('zno') if slot != 'sun' else None
     return sum(1 << i for i, k in enumerate(FLAGS) if k in s)
+
+def shave():
+    import csv, ast
+    from inci import RAW
+    want = {'P12569': ('Beard Lube Conditioning Shave', 'big'), 'P183733': ('Supreme Cream Shave Lather', 'big'), 'P122682': ('Aloe Shave Gel', 'big'), 'P122626': ('Cream Shave', 'big')}; out = []
+    for r in csv.DictReader(open(RAW + 'Sephora-products-reviews-ml/product_info.csv', encoding='utf-8')):
+        if r['product_id'] in want:
+            L0 = ast.literal_eval(r['ingredients']) if r['ingredients'] else ['']; F, L, act = analyse(max(L0, key=len), r['product_name']); n, sh = want[r['product_id']]
+            out.append(dict(src='S', id=r['product_id'], b=r['brand_name'], n=r['product_name'], p=float(r['price_usd']), sz=r['size'], cat=('', ''), rate=float(r['rating'] or 0), rev=int(float(r['reviews'] or 0)), love=0, hl=[], F=F, L=L, act=act, slot='shave', _s=sh, _l='shave', _n=n))
+    return out
 
 def main():
     S = sephora(); take = collections.defaultdict(list); lim = dict(wash=92, cream=112, sun=64, treat=150, toner=40, eye=36, oil=11); peel = 0
@@ -150,11 +168,16 @@ def main():
     S.sort(key=lambda x: -(x['love']**.5 + x['rev']**.5 * 4))
     for x in S:
         k = x['slot']
-        if not k or x['b'] in GONE or x['id'] in DROP or re.search(r'\bdots?\b|\bmask\b|facial\b(?!.*(cleans|wash|mist|treat|spray|essence|toner|pads))|cc\+? cream|bb |color correct|primer|extractor|tightener|makeup setting|cbd', x['n'], re.I) and x['id'] not in SLOTFIX: continue
+        if not k or x['b'] in GONE or x['b'] in ('HABIT',) or x['id'] in DROP or re.search(r'\bdots?\b|\bmask\b|facial\b(?!.*(cleans|wash|mist|treat|spray|essence|toner|pads))|cc\+? cream|bb |color correct|primer|extractor|tightener|makeup setting|cbd', x['n'], re.I) and x['id'] not in SLOTFIX: continue
         if x['id'] in SLOTFIX: k = x['slot'] = SLOTFIX[x['id']]
         if 'hq' in x['F'] or len(take[k]) >= lim.get(k, 0): continue
         take[k].append(x)
-    items = [x for v in take.values() for x in v]
+    got = {x['id'] for v in take.values() for x in v}
+    for b, m in FORCE.items():
+        c = 0
+        for x in S:
+            if x['b'] == b and x['id'] not in got and x['slot'] and c < m and x['id'] not in DROP and not re.search(r'\bmask\b|sheet|concentrate \(|lip|hand|body|neck', x['n'], re.I): take[x['slot']].append(x); got.add(x['id']); c += 1
+    items = [x for v in take.values() for x in v] + shave()
     D = dermstore(); byb = collections.defaultdict(list)
     for x in D: byb[x['b']].append(x)
     miss = []
@@ -167,11 +190,17 @@ def main():
     def ix(b):
         if b not in brands: brands.append(b)
         return brands.index(b)
+    sid = {x['id']: x for x in S}; allS = {x['id']: x for x in S}
     for c in CHECKED:
-        F, L, act = analyse(c.get('inci', ''), c['n']); full = F['n'] >= 5
+        F, L, act = analyse(c.get('inci', ''), c['n']); like = c.get('like')
+        if like:
+            src = [allS[like[1]]] if like[0] == 'S' and like[1] in allS else [x for x in byb[like[1]] if re.search(like[2], x['n'], re.I)] if like[0] == 'D' else []
+            if src: F, L = dict(src[0]['F']), src[0]['L']
+            else: print('no label found for', c['id'], like)
+        full = F['n'] >= 5
         for k, v in c.get('f', {}).items(): F[k] = v
         F['n'] = max(F['n'], 20); F['spf'] = c.get('spf', F['spf']); f = features(F, c['s'], c['n'] + ' ' + c.get('kw', ''), L); f.update(c.get('set', {})); fg = flags(F, L, c['s'])
-        prods.append(dict(id=c['id'], s=c['s'], b=ix(c['b']), n=c['n'], p=c['p'], z=c.get('sz', ''), y=0, g=fg, f=f, q=c.get('q', .9), sh=c['sh'], l=c['l'], spf=F['spf'], full=full, extra={k: c[k] for k in ('u', 'why', 'has', 'how', 'mind', 'both', 'ff', 'nights', 'minAge') if k in c}))
+        prods.append(dict(id=c['id'], s=c['s'], b=ix(c['b']), n=c['n'], p=c['p'], z=c.get('sz', ''), y=0, g=fg, f=f, q=c.get('q', .9), sh=c['sh'], l=c['l'], spf=F['spf'], full=full, extra={k: c[k] for k in ('u', 'why', 'has', 'how', 'mind', 'both', 'ff', 'nights', 'minAge', 'nn', 'c', 'tint') if k in c}))
         if full: ing[c['id']] = L
         seen.add((c['b'].lower(), re.sub(r'\W', '', c['n'].lower())[:18]))
     for x in items:
@@ -179,16 +208,17 @@ def main():
         b = {'CLINIQUE': 'Clinique', 'fresh': 'Fresh', 'LANEIGE': 'Laneige', 'OLEHENRIKSEN': 'Ole Henriksen', 'SEPHORA COLLECTION': 'Sephora Collection', 'KORRES': 'Korres', 'tarte': 'Tarte', 'belif': 'belif', 'Avene': 'Avène', "Kiehl's Since 1851": 'Kiehl’s', 'MILK MAKEUP': 'Milk Makeup', 'innisfree': 'innisfree', 'GUERLAIN': 'Guerlain', 'iNNBEAUTY PROJECT': 'iNNBEAUTY Project', 'alpyn beauty': 'Alpyn', 'ISDIN': 'ISDIN', 'Obagi Medical': 'Obagi', 'PCA SKIN': 'PCA Skin', 'Dr. Dennis Gross Skincare': 'Dr. Dennis Gross', 'Dr. Dennis Gross': 'Dr. Dennis Gross', 'TULA': 'Tula', 'MERIT': 'Merit', 'COOLA': 'Coola'}.get(b, b)
         key = x.get('key') or 'S' + x['id'][1:]; rawn = x['n']; n = x.get('_n') or tidy(x['b'], rawn, x['id']); nm = (rawn + ' ' + n).lower(); dk = (b.lower(), re.sub(r'\W', '', n.lower())[:18])
         if dk in seen: continue
-        seen.add(dk); F = x['F']; L = x['L']; slot = x['slot']; f = features(F, slot, rawn, L)
+        seen.add(dk); F = by_name(x['F'], rawn); L = x['L']; slot = x['slot']; f = features(F, slot, rawn, L)
         sh = x.get('_s') or shape_of(slot, x['b'], nm, x['id']); lab = x.get('_l') or label_of(slot, F, nm, x['id'])
         sz = re.split(r'/|,', x['sz'])[0].strip() if x['sz'] else (re.search(r'\(?([\d.]+\s*(?:fl\.?\s*)?oz\.?|\d+\s*ml)', rawn, re.I) or [None, ''])[1]
         sz = re.sub(r'\s+', ' ', re.sub(r'fl\.? ?|\.$', '', sz.lower().replace('oz.', 'oz'))).strip(); sz = sz if re.match(r'^[\d.]+ (oz|ml|g)$', sz) else ''
-        prods.append(dict(id=key, s=slot, b=ix(b), n=n, p=round(x['p']), z=sz, y=2 if x['src'] == 'S' else 1, g=flags(F, L, slot), f=f, q=prior(x) + (.12 if any('allure' in h for h in x['hl']) else 0), sh=sh, l=lab, spf=F['spf'], full=True, extra=({'both': 1} if slot == 'sun' and re.search(r'moistur|cream|lotion spf|hydrat', nm) else {}) | ({'ff': 1} if 'Fragrance Free' in x['hl'] else {}) | ({'tint': 1} if 'iron' in F and re.search(r'tint|teint|glowscreen', nm) else {}))); ing[key] = L
+        rc = RECHECK.get(key)
+        prods.append(dict(id=key, s=slot, b=ix(b), n=n, p=rc[0] if rc else round(x['p']), z=rc[1] if rc else sz, y=0 if rc else 2 if x['src'] == 'S' else 1, g=flags(F, L, slot), f=f, q=prior(x) + (.12 if any('allure' in h for h in x['hl']) else 0), sh=sh, l=lab, spf=F['spf'], full=True, extra=({'both': 1} if slot == 'sun' and re.search(r'moistur|cream|lotion spf|hydrat', nm) else {}) | ({'ff': 1} if 'Fragrance Free' in x['hl'] else {}) | ({'u': rc[2]} if rc else {}) | ({'tint': 1} if 'iron' in F and re.search(r'tint|teint|glowscreen', nm) else {}))); ing[key] = L
     # compact form
     order = ['ac', 'oi', 're', 'to', 'fi', 'hy', 'st', 'ri']; keys = sorted({p['l'] for p in prods}); shapes = sorted({p['sh'] for p in prods}); rows = []
     for p in prods:
         rows.append([p['id'], p['s'], p['b'], p['n'], p['p'], p['z'], p['y'], p['g'], [round(p['f'][k] * 10) for k in order], round(p['q'] * 100), shapes.index(p['sh']), keys.index(p['l']), p['spf'], 1 if p['full'] else 0, p['extra'] or 0])
-    data = dict(made='2026-12-26', flags=FLAGS, feats=order, brands=brands, shapes=shapes, labels=keys, paint=[PAINT.get(b, None) for b in brands], rows=rows)
+    data = dict(made='2026-12-26', flags=FLAGS, feats=order, brands=brands, shapes=shapes, labels=keys, paint=[PAINT.get(b) or SPARE[sum(map(ord, b)) % len(SPARE)] for b in brands], rows=rows)
     json.dump(data, open(f'{OUT}/products.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     cnt = collections.Counter(i for L in ing.values() for i in L); words = [w for w, _ in cnt.most_common()]; at = {w: i for i, w in enumerate(words)}
     json.dump(dict(words=words, of={k: [at[i] for i in L] for k, L in ing.items()}), open(f'{OUT}/labels.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -64,3 +64,8 @@ DERM = [
  ('Supergoop!', r'PLAY 100% Mineral Lotion SPF50.*3', 'sun', 'big', 'SPF|50', 'Play 100% Mineral Lotion SPF 50'), ('VMV Hypoallergenics', r'Red Better Daily Calming', 'cream', 'slim', 'azelaic', 'Red Better Calming Moisturizer'), ('VMV Hypoallergenics', r'Red Better Deeply Soothing', 'wash', 'pump', 'cream', 'Red Better Cleansing Cream'), ('Doctor Rogers RESTORE', r'Face Cream', 'cream', 'jar', 'cream', 'Restore Face Cream'), ('Doctor Rogers RESTORE', r'Face Wash', 'wash', 'foam', 'foam', 'Restore Face Wash'), ('Dr. Loretta', r'Concentrated Firming Moisturizer', 'cream', 'slim', 'cream', 'Concentrated Firming Moisturizer'),
  ('bareMinerals', r'COMPLEXION RESCUE Tinted', 'sun', 'tube', 'SPF|30', 'Complexion Rescue Tinted SPF 30'),
 ]
+
+# brands people ask for by name get more of their range
+FORCE = {'La Mer': 12, 'Kate Somerville': 10, 'Augustinus Bader': 4, 'Drunk Elephant': 6, 'SK-II': 4, 'Dior': 4, 'Lancôme': 4, 'Estée Lauder': 4, 'Tatcha': 4, 'The Ordinary': 12, 'The INKEY List': 8, 'innisfree': 4, 'LANEIGE': 4, 'Sulwhasoo': 4, 'Shiseido': 3, 'Tata Harper': 4, 'Fenty Skin': 3, 'Summer Fridays': 3, "Paula's Choice": 6, 'Skinfix': 3, 'Topicals': 2, 'Dr. Barbara Sturm': 2}
+# prices seen again on December 26, 2026
+RECHECK = {'S416341': (200, '1 oz', 'https://www.bloomingdales.com/shop/product/la-mer-creme-de-la-mer?ID=455091')}
