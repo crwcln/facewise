@@ -386,6 +386,8 @@ label.btn:focus-within{outline:2.5px solid var(--ink);outline-offset:3px}
 </div>
 <div id="layer"></div>
 <div class="sr" id="say" role="status" aria-live="polite"></div>
+<script>/* says so, in place of a blank page, when the site was put online without all of its files */
+setTimeout(() => { if (document.querySelector('.pane')) return; document.getElementById('panes').innerHTML = '<div class="pane full" data-view="lost"><div class="body"><h1>Some files are missing</h1><p class="lead">This page loaded, but the rest of the site didn’t. Upload the whole folder, with the img folder and the .js and .json files, not only index.html.</p></div></div>'; }, 9000);</script>
 <script src="match.js"></script>
 <script src="bottles.js"></script>
 <script src="packs.js"></script>
