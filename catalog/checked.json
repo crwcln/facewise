@@ -1,0 +1,1096 @@
+[
+{
+"id": "lf",
+"s": "wash",
+"b": "La Roche-Posay",
+"n": "Toleriane Purifying Foaming Face Wash",
+"p": 16,
+"sz": "200 ml",
+"sh": "pump",
+"l": "foam",
+"f": {
+"nia": 9,
+"cer": 9,
+"glyc": 2
+},
+"why": "It’s made for normal to oily skin that can also be sensitive. It takes the oil off and has no fragrance.",
+"has": "Niacinamide, ceramide-3",
+"ff": 1,
+"kw": "oily",
+"q": 1.0,
+"u": "https://www.laroche-posay.us/our-products/face/face-wash/toleriane-purifying-foaming-face-wash-tolerianepurifyingfoamingfacialwash.html"
+},
+{
+"id": "cf",
+"s": "wash",
+"b": "CeraVe",
+"n": "Foaming Facial Cleanser",
+"p": 16,
+"sz": "",
+"sh": "pump",
+"l": "foam",
+"f": {
+"nia": 5,
+"cer": 9,
+"ha": 10,
+"glyc": 2
+},
+"why": "It’s made for normal to oily skin. It foams and lifts oil, with ceramides so your face doesn’t feel stripped.",
+"has": "Ceramides, hyaluronic acid, niacinamide",
+"kw": "oily",
+"q": 1.0,
+"u": "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"
+},
+{
+"id": "ch",
+"s": "wash",
+"b": "CeraVe",
+"n": "Hydrating Facial Cleanser",
+"p": 16,
+"sz": "",
+"sh": "pump",
+"l": "cream",
+"f": {
+"cer": 9,
+"ha": 9,
+"glyc": 2
+},
+"why": "It’s made for normal to dry skin. It cleans without leaving your face tight, and has no fragrance.",
+"has": "Ceramides, hyaluronic acid",
+"ff": 1,
+"kw": "hydrating gentle",
+"q": 1.05,
+"u": "https://www.cerave.com/skincare/cleansers/hydrating-facial-cleanser"
+},
+{
+"id": "vg",
+"s": "wash",
+"b": "Vanicream",
+"n": "Gentle Facial Cleanser",
+"p": 11,
+"sz": "8 oz",
+"sh": "pump",
+"l": "gel",
+"f": {
+"glyc": 2
+},
+"why": "It’s made for sensitive skin, with no fragrance, soap or sulfates.",
+"has": "Glycerin. Soap-free and sulfate-free",
+"ff": 1,
+"kw": "gentle calm",
+"q": 1.0,
+"u": "https://www.vanicream.com/product/vanicream-facial-cleanser"
+},
+{
+"id": "p4",
+"s": "wash",
+"b": "PanOxyl",
+"n": "4% Benzoyl Peroxide Creamy Wash",
+"p": 10,
+"sz": "6 oz",
+"sh": "big",
+"l": "BPO|wash",
+"f": {
+"bpo": 0,
+"glyc": 2
+},
+"why": "It’s a wash with benzoyl peroxide, which kills the bacteria behind red pimples. The 4% version is the gentler one.",
+"has": "Benzoyl peroxide 4%",
+"ff": 1,
+"q": 1.05,
+"how": "Massage it in, leave it on for a minute, then rinse well. Start once a day.",
+"mind": [
+"It bleaches towels, pillowcases and collars.",
+"It can dry you out. Drop to every other day if it does."
+],
+"u": "https://www.target.com/s/benzoyl+wash"
+},
+{
+"id": "p10",
+"s": "wash",
+"b": "PanOxyl",
+"n": "10% Benzoyl Peroxide Foaming Wash",
+"p": 10,
+"sz": "5.5 oz",
+"sh": "big",
+"l": "BPO|wash",
+"f": {
+"bpo": 0,
+"glyc": 2
+},
+"why": "It’s a stronger benzoyl peroxide wash for face and body.",
+"has": "Benzoyl peroxide 10%",
+"q": 0.7,
+"how": "Massage it in, leave it on for a minute, then rinse well. Start once a day.",
+"mind": [
+"It bleaches towels, pillowcases and collars.",
+"The 4% version is easier on faces."
+],
+"u": "https://www.target.com/s/benzoyl+wash"
+},
+{
+"id": "avc",
+"s": "wash",
+"b": "Aveeno",
+"n": "Calm + Restore Oat Cleanser",
+"p": 10,
+"sz": "7.8 oz",
+"sh": "pump",
+"l": "gel",
+"f": {
+"oat": 3,
+"glyc": 1
+},
+"why": "It’s an oat cleanser made for sensitive skin. No fragrance, sulfates or alcohol.",
+"has": "Oat, feverfew, glycerin",
+"ff": 1,
+"kw": "calm gentle hydrating",
+"q": 0.9,
+"u": "https://www.target.com/p/aveeno-calm-restore-face-cleanser-for-sensitive-skin-with-nourishing-oat-38-feverfew-fragrance-free-7-8-fl-oz/-/A-80039294"
+},
+{
+"id": "ctg",
+"s": "wash",
+"b": "Cetaphil",
+"n": "Gentle Skin Cleanser",
+"p": 13,
+"sz": "16 oz",
+"sh": "pump",
+"l": "milk",
+"f": {
+"nia": 3,
+"pan": 4,
+"glyc": 1
+},
+"why": "It’s a non-foaming cleanser for dry to normal, sensitive skin.",
+"has": "Glycerin, panthenol, niacinamide",
+"ff": 1,
+"kw": "gentle hydrating",
+"q": 0.95
+},
+{
+"id": "ctd",
+"s": "wash",
+"b": "Cetaphil",
+"n": "Daily Facial Cleanser",
+"p": 12,
+"sz": "16 oz",
+"sh": "pump",
+"l": "gel",
+"f": {
+"nia": 5,
+"pan": 7,
+"glyc": 2
+},
+"why": "It’s a light foaming cleanser for combination to oily skin.",
+"has": "Glycerin, panthenol, niacinamide",
+"kw": "oily gentle",
+"q": 0.8
+},
+{
+"id": "b1",
+"s": "wash",
+"b": "Bubble",
+"n": "Fresh Start Gel Cleanser",
+"p": 17,
+"sz": "",
+"sh": "pump",
+"l": "gel",
+"f": {
+"glyc": 2
+},
+"why": "It’s a light gel wash, and every Bubble product is fragrance-free.",
+"has": "Caffeine",
+"ff": 1,
+"kw": "oily",
+"q": 0.55,
+"c": [
+"#FBE3A9",
+"#CBDDE8"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b2",
+"s": "wash",
+"b": "Bubble",
+"n": "Soft Launch Hydrating Cream Cleanser",
+"p": 17,
+"sz": "",
+"sh": "pump",
+"l": "cream",
+"f": {
+"glyc": 2
+},
+"why": "It’s a creamy wash for skin that feels tight after cleansing. No fragrance.",
+"has": "Hydrating cream base",
+"ff": 1,
+"kw": "hydrating gentle",
+"q": 0.55,
+"c": [
+"#FFD3C2",
+"#FBE3A9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b3",
+"s": "wash",
+"b": "Bubble",
+"n": "First Class Oil Cleanser",
+"p": 17,
+"sz": "",
+"sh": "oil",
+"l": "oil",
+"f": {},
+"why": "It melts makeup and sunscreen before your normal wash. No fragrance.",
+"has": "Cleansing oils",
+"ff": 1,
+"kw": "oil",
+"q": 0.45,
+"c": [
+"#FFE3B0",
+"#FFB7A3"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "dif",
+"s": "treat",
+"b": "Differin",
+"n": "Adapalene Gel 0.1%",
+"p": 14,
+"sz": "0.5 oz",
+"sh": "mini",
+"l": "adapalene",
+"f": {
+"adap": 0,
+"pg": 6,
+"para": 4
+},
+"why": "Adapalene is a retinoid that used to need a prescription. It unclogs pores and stops new pimples forming.",
+"has": "Adapalene 0.1%",
+"ff": 1,
+"q": 1.25,
+"nights": [
+1,
+3,
+5
+],
+"minAge": 12,
+"kw": "retinoid",
+"inci": "Adapalene, Carbomer, Disodium EDTA, Methylparaben, Poloxamer 182, Propylene Glycol, Water, Sodium Hydroxide",
+"how": "A pea-sized amount for your whole face, on dry skin. Not just the spots.",
+"mind": [
+"Skin often gets worse before it gets better. Give it 12 weeks.",
+"Wear sunscreen every morning while you use it.",
+"Not during pregnancy. The label is for ages 12 and up."
+],
+"u": "https://www.target.com/s/benzoyl+wash"
+},
+{
+"id": "nz",
+"s": "treat",
+"b": "The Ordinary",
+"n": "Niacinamide 10% + Zinc 1%",
+"p": 6,
+"sz": "30 ml",
+"sh": "drop",
+"l": "niacin|amide",
+"f": {
+"nia": 1,
+"zinc": 3
+},
+"why": "It goes after visible shine and uneven texture. It isn’t an acne treatment.",
+"has": "Niacinamide, zinc PCA",
+"ff": 1,
+"q": 1.0,
+"how": "Spread a few drops over your whole face, then give it a minute to sink in.",
+"u": "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html"
+},
+{
+"id": "bh",
+"s": "treat",
+"b": "Paula’s Choice",
+"n": "Skin Perfecting 2% BHA Liquid Exfoliant",
+"p": 15,
+"sz": "1 oz",
+"sh": "flip",
+"l": "BHA",
+"f": {
+"bha": 3
+},
+"why": "It’s a leave-on salicylic acid. It loosens the oil and dead skin that clog pores.",
+"has": "Salicylic acid 2%",
+"ff": 1,
+"q": 1.1,
+"nights": [
+1,
+3,
+5
+],
+"how": "Smooth a thin layer over your face with your hands or a cotton round. Leave it on, and keep clear of your eyes.",
+"mind": [
+"Allergic to salicylates, like aspirin? Ask a doctor first.",
+"Wear sunscreen the next day."
+],
+"u": "https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201-2010.html"
+},
+{
+"id": "az",
+"s": "treat",
+"b": "The Ordinary",
+"n": "Azelaic Acid Suspension 10%",
+"p": 12,
+"sz": "30 ml",
+"sh": "mini",
+"l": "azelaic",
+"f": {
+"aze": 3,
+"dim": 1
+},
+"why": "It goes after the look of redness and uneven tone.",
+"has": "Azelaic acid 10%",
+"ff": 1,
+"q": 1.05,
+"how": "Spread a thin layer over your whole face, before your cream.",
+"mind": [
+"If it stings or burns, rinse it off and stop."
+],
+"u": "https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html"
+},
+{
+"id": "rt",
+"s": "treat",
+"b": "CeraVe",
+"n": "Resurfacing Retinol Serum",
+"p": 22,
+"sz": "",
+"sh": "slim",
+"l": "retinol",
+"f": {
+"retol": 9,
+"nia": 4,
+"cer": 10,
+"lic": 11,
+"glyc": 2
+},
+"why": "It helps fade the marks breakouts leave behind. Night only.",
+"has": "Encapsulated retinol, licorice root, niacinamide, ceramides",
+"ff": 1,
+"q": 1.05,
+"nights": [
+1,
+3,
+5
+],
+"how": "Smooth a thin layer over dry skin. Keep clear of your eyes and lips.",
+"mind": [
+"Dermatologists say not to use retinoids during pregnancy.",
+"Wear sunscreen every morning while you use it."
+],
+"u": "https://www.cerave.com/skincare/facial-serums/resurfacing-retinol-serum"
+},
+{
+"id": "b4",
+"s": "treat",
+"b": "Bubble",
+"n": "Water Slide Hydration Boosting Serum",
+"p": 17,
+"sz": "",
+"sh": "drop",
+"l": "hydra",
+"f": {
+"ha": 6,
+"glyc": 2
+},
+"why": "It’s a light serum that adds water, for skin that feels tight. No fragrance.",
+"has": "Hydrating serum base",
+"ff": 1,
+"kw": "hydrating",
+"q": 0.5,
+"c": [
+"#CBE3EA",
+"#FBE3A9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b5",
+"s": "treat",
+"b": "Bubble",
+"n": "Super Clear 2% Salicylic Acid Serum",
+"p": 17,
+"sz": "",
+"sh": "drop",
+"l": "BHA",
+"f": {
+"bha": 4
+},
+"why": "It’s salicylic acid in a serum, for clogged pores and small bumps. No fragrance.",
+"has": "Salicylic acid 2%",
+"ff": 1,
+"kw": "acne",
+"q": 0.6,
+"nights": [
+1,
+3,
+5
+],
+"c": [
+"#D9EBC8",
+"#FBE3A9"
+],
+"mind": [
+"Allergic to salicylates, like aspirin? Ask a doctor first."
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "lm",
+"s": "cream",
+"b": "La Roche-Posay",
+"n": "Toleriane Double Repair Matte Moisturizer",
+"p": 25,
+"sz": "",
+"sh": "tube",
+"l": "gel",
+"f": {
+"nia": 4,
+"cer": 7,
+"silica": 12,
+"glyc": 2
+},
+"why": "It’s a light gel made for oily skin. It hydrates without adding shine.",
+"has": "Ceramide-3, niacinamide, glycerin",
+"ff": 1,
+"q": 1.05,
+"kw": "matte oil-free light",
+"u": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-matte-face-moisturizer-for-oily-skin-3337875782999.html"
+},
+{
+"id": "pm",
+"s": "cream",
+"b": "CeraVe",
+"n": "PM Facial Moisturizing Lotion",
+"p": 20,
+"sz": "",
+"sh": "pump",
+"l": "lotion",
+"f": {
+"nia": 3,
+"cer": 8,
+"ha": 12,
+"glyc": 2
+},
+"why": "It’s light and oil-free, and it suits any skin type.",
+"has": "Niacinamide, hyaluronic acid, ceramides",
+"ff": 1,
+"q": 1.1,
+"kw": "lotion oil-free",
+"u": "https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion"
+},
+{
+"id": "mc",
+"s": "cream",
+"b": "CeraVe",
+"n": "Moisturizing Cream",
+"p": 15,
+"sz": "",
+"sh": "tub",
+"l": "cream",
+"f": {
+"cer": 9,
+"ha": 12,
+"pet": 6,
+"chol": 12,
+"glyc": 1
+},
+"why": "It’s a thick, fragrance-free cream for skin that runs dry.",
+"has": "Ceramides, hyaluronic acid",
+"ff": 1,
+"q": 1.15,
+"kw": "rich ceramide cream",
+"u": "https://www.cerave.com/skincare/moisturizers/moisturizing-cream"
+},
+{
+"id": "vd",
+"s": "cream",
+"b": "Vanicream",
+"n": "Daily Facial Moisturizer",
+"p": 17,
+"sz": "3 oz",
+"sh": "slim",
+"l": "lotion",
+"f": {
+"ha": 6,
+"cer": 8,
+"sq": 3,
+"glyc": 2
+},
+"why": "It’s light, made for sensitive skin, and has no fragrance or dyes.",
+"has": "Hyaluronic acid, five ceramides",
+"ff": 1,
+"q": 1.05,
+"kw": "calm lotion ceramide",
+"u": "https://www.vanicream.com/product/vanicream-daily-facial-moisturizer"
+},
+{
+"id": "ld",
+"s": "cream",
+"b": "La Roche-Posay",
+"n": "Toleriane Double Repair Face Moisturizer",
+"p": 25,
+"sz": "100 ml",
+"sh": "tube",
+"l": "cream",
+"f": {
+"nia": 4,
+"cer": 9,
+"glyc": 2
+},
+"why": "It’s an oil-free daily cream for any skin type, sensitive skin included.",
+"has": "Ceramide-3, niacinamide, glycerin",
+"ff": 1,
+"q": 1.15,
+"kw": "calm",
+"u": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-face-moisturizer-tolerianedoublerepair.html"
+},
+{
+"id": "avr",
+"s": "cream",
+"b": "Aveeno",
+"n": "Calm + Restore Redness Relief Cream",
+"p": 20,
+"sz": "1.7 oz",
+"sh": "jar",
+"l": "redness",
+"f": {
+"oat": 4,
+"cen": 8,
+"glyc": 1
+},
+"why": "It’s an oat cream made for skin that turns red. No fragrance.",
+"has": "Oat, feverfew, glycerin",
+"ff": 1,
+"q": 0.85,
+"kw": "redness calm",
+"u": "https://www.walmart.com/ip/Aveeno-Calm-Restore-Oat-Gel-Face-Moisturizer-for-Sensitive-Skin-Face-Cream-1-7-oz-2-Pack/1616194149"
+},
+{
+"id": "ctr",
+"s": "cream",
+"b": "Cetaphil",
+"n": "Redness Relieving Night Moisturizer",
+"p": 16,
+"sz": "1.7 oz",
+"sh": "jar",
+"l": "night",
+"f": {
+"nia": 6,
+"all": 7,
+"lic": 9,
+"glyc": 2
+},
+"why": "It’s a fragrance-free night cream for sensitive skin that flushes.",
+"has": "Glycerin, soothing plant extracts",
+"ff": 1,
+"q": 0.75,
+"kw": "redness calm"
+},
+{
+"id": "ctw",
+"s": "cream",
+"b": "Cetaphil",
+"n": "Deep Hydration Water Gel",
+"p": 21,
+"sz": "1.7 oz",
+"sh": "jar",
+"l": "water|gel",
+"f": {
+"ha": 3,
+"glyc": 2
+},
+"why": "It’s a water gel, so it hydrates without weight.",
+"has": "Hyaluronic acid",
+"q": 0.7,
+"kw": "water gel light hyaluronic"
+},
+{
+"id": "nhb",
+"s": "cream",
+"b": "Neutrogena",
+"n": "Hydro Boost Water Gel, Fragrance-Free",
+"p": 20,
+"sz": "1.7 oz",
+"sh": "jar",
+"l": "water|gel",
+"f": {
+"ha": 6,
+"dim": 1,
+"glyc": 2
+},
+"why": "It’s a light water gel with hyaluronic acid. Get the fragrance-free box.",
+"has": "Hyaluronic acid, dimethicone, glycerin",
+"ff": 1,
+"q": 0.95,
+"kw": "water gel light oil-free hyaluronic"
+},
+{
+"id": "orn",
+"s": "cream",
+"b": "Olay",
+"n": "Regenerist Retinol 24 Night Moisturizer",
+"p": 30,
+"sz": "1.7 oz",
+"sh": "jar",
+"l": "retinol",
+"f": {
+"retol": 16,
+"rest": 17,
+"nia": 2,
+"pep": 14,
+"glyc": 2
+},
+"why": "It’s a night cream with retinol and niacinamide in one jar. No fragrance.",
+"has": "Retinol, retinyl propionate, niacinamide",
+"ff": 1,
+"q": 0.85,
+"kw": "retinol night cream",
+"mind": [
+"Not during pregnancy.",
+"Wear sunscreen every morning while you use it."
+]
+},
+{
+"id": "b6",
+"s": "cream",
+"b": "Bubble",
+"n": "Slam Dunk Hydrating Moisturizer",
+"p": 16,
+"sz": "50 ml",
+"sh": "slim",
+"l": "cream",
+"f": {
+"shea": 8,
+"sq": 20,
+"glyc": 2
+},
+"why": "It’s Bubble’s cream for normal to dry skin. No fragrance.",
+"has": "Aloe, shea butter, vitamin E",
+"ff": 1,
+"q": 0.65,
+"kw": "cream",
+"c": [
+"#FFC7A1",
+"#FBE3A9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b7",
+"s": "cream",
+"b": "Bubble",
+"n": "Level Up Balancing Gel Moisturizer",
+"p": 16,
+"sz": "50 ml",
+"sh": "slim",
+"l": "gel",
+"f": {
+"nia": 7,
+"zinc": 9,
+"glyc": 2
+},
+"why": "It’s a light gel for oily and combination skin. No fragrance.",
+"has": "B vitamins",
+"ff": 1,
+"q": 0.65,
+"kw": "gel oil control light",
+"c": [
+"#CBE5DA",
+"#FBE3A9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b8",
+"s": "cream",
+"b": "Bubble",
+"n": "Cloud Surf Water Cream",
+"p": 16,
+"sz": "",
+"sh": "jar",
+"l": "water|cream",
+"f": {
+"ha": 8,
+"glyc": 2
+},
+"why": "It’s a water cream that sinks in fast. No fragrance.",
+"has": "Water-cream base",
+"ff": 1,
+"q": 0.6,
+"kw": "water light",
+"c": [
+"#D3E4F0",
+"#FFFAF5"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "ls",
+"s": "sun",
+"b": "La Roche-Posay",
+"n": "Toleriane Double Repair Matte SPF 30",
+"p": 26,
+"sz": "",
+"sh": "tube",
+"l": "SPF|30",
+"f": {
+"chem": 0,
+"nia": 8,
+"cer": 12,
+"silica": 9
+},
+"why": "It’s moisturizer and sunscreen in one, made for oily skin. That’s one less product in the morning.",
+"has": "SPF 30, ceramide-3, niacinamide",
+"ff": 1,
+"both": 1,
+"spf": 30,
+"q": 1.1,
+"kw": "matte oil-free",
+"u": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-matte-face-moisturizer-spf-30-for-oily-skin-3606000638709.html"
+},
+{
+"id": "l3",
+"s": "sun",
+"b": "La Roche-Posay",
+"n": "Toleriane Double Repair Moisturizer SPF 30",
+"p": 26,
+"sz": "100 ml",
+"sh": "tube",
+"l": "SPF|30",
+"f": {
+"chem": 0,
+"nia": 8,
+"cer": 14,
+"glyc": 2
+},
+"why": "It’s moisturizer and sunscreen in one, for any skin type. That’s one less product in the morning.",
+"has": "SPF 30, ceramides, niacinamide",
+"ff": 1,
+"both": 1,
+"spf": 30,
+"q": 1.15,
+"kw": "cream",
+"u": "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-facial-moisturizer-with-spf-tolerianedoublerepairuvspf30.html"
+},
+{
+"id": "vs",
+"s": "sun",
+"b": "Vanicream",
+"n": "Facial Moisturizer SPF 30",
+"p": 16,
+"sz": "2.5 oz",
+"sh": "tube",
+"l": "SPF|30",
+"f": {
+"zno": 0,
+"sq": 5,
+"ha": 9
+},
+"why": "It’s moisturizer and zinc sunscreen in one, made for sensitive skin.",
+"has": "SPF 30 from zinc oxide",
+"ff": 1,
+"both": 1,
+"spf": 30,
+"q": 1.0,
+"kw": "cream calm",
+"mind": [
+"Mineral sunscreens can look pale on deeper skin. Test a little on your jaw first."
+],
+"u": "https://www.vanicream.com/face-products"
+},
+{
+"id": "cs",
+"s": "sun",
+"b": "CeraVe",
+"n": "Hydrating Mineral Sunscreen SPF 30",
+"p": 16,
+"sz": "",
+"sh": "tube",
+"l": "SPF|30",
+"f": {
+"zno": 1,
+"tio": 0,
+"nia": 12,
+"cer": 14
+},
+"why": "It’s a mineral sunscreen for any skin type, at a drugstore price.",
+"has": "Zinc oxide, titanium dioxide, ceramides",
+"ff": 1,
+"spf": 30,
+"q": 0.95,
+"kw": "lotion",
+"mind": [
+"It can look pale on deeper skin. CeraVe also sells it with a light, medium or deep tint."
+],
+"u": "https://www.cerave.com/sunscreen/face/hydrating-mineral-sunscreen-face-lotion-spf-30"
+},
+{
+"id": "ez",
+"s": "sun",
+"b": "EltaMD",
+"n": "UV Clear SPF 46",
+"p": 46,
+"sz": "1.7 oz",
+"sh": "slim",
+"l": "SPF|46",
+"f": {
+"zno": 0,
+"chem": 1,
+"nia": 3,
+"lac": 11
+},
+"why": "It’s oil-free and made for skin that breaks out or turns red.",
+"has": "Zinc oxide, 5% niacinamide",
+"ff": 1,
+"spf": 46,
+"q": 1.25,
+"kw": "oil-free light calm",
+"mind": [
+"EltaMD says it works best on fair to medium skin. There’s a deep-tinted version for darker skin."
+],
+"u": "https://eltamd.com/products/uv-clear-broad-spectrum-spf-46"
+},
+{
+"id": "b9",
+"s": "sun",
+"b": "Bubble",
+"n": "Solar Mate Mineral Sunscreen SPF 40",
+"p": 19,
+"sz": "",
+"sh": "slim",
+"l": "SPF|40",
+"f": {
+"zno": 0
+},
+"why": "It’s an everyday mineral sunscreen with no fragrance.",
+"has": "Zinc oxide",
+"ff": 1,
+"spf": 40,
+"q": 0.6,
+"kw": "invisible",
+"c": [
+"#FBE3A9",
+"#FFB890"
+],
+"mind": [
+"Mineral sunscreens can look pale on deeper skin. Test a little on your jaw first."
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b10",
+"s": "sun",
+"b": "Bubble",
+"n": "Plus One Tinted Mineral Sunscreen SPF 40",
+"p": 19,
+"sz": "",
+"sh": "slim",
+"l": "SPF|40",
+"f": {
+"zno": 0,
+"iron": 12
+},
+"why": "It’s mineral sunscreen with a tint, which also blocks the visible light that darkens marks. No fragrance.",
+"has": "Mineral filters, iron oxides",
+"ff": 1,
+"spf": 40,
+"tint": 1,
+"q": 0.6,
+"kw": "tinted",
+"c": [
+"#E9C3A4",
+"#FBE3A9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b11",
+"s": "sun",
+"b": "Bubble",
+"n": "Sun Rise Mineral Sunscreen Stick",
+"p": 15,
+"sz": "",
+"sh": "stick",
+"l": "SPF|stick",
+"f": {
+"zno": 0
+},
+"why": "It’s a mineral stick, handy for topping up when you’re out. No fragrance.",
+"has": "Mineral filters",
+"ff": 1,
+"spf": 30,
+"q": 0.4,
+"kw": "stick",
+"c": [
+"#FFB890",
+"#FBE3A9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "anu",
+"s": "toner",
+"b": "Anua",
+"n": "Heartleaf 77% Soothing Toner",
+"p": 23,
+"sz": "250 ml",
+"sh": "flip",
+"l": "toner",
+"f": {
+"cen": 9,
+"pan": 8,
+"all": 7,
+"glyc": 2
+},
+"why": "It’s a watery, calming toner. Nice to have, not a must.",
+"has": "Heartleaf extract",
+"q": 0.8,
+"kw": "soothing calm"
+},
+{
+"id": "cos",
+"s": "toner",
+"b": "COSRX",
+"n": "Advanced Snail 96 Mucin Essence",
+"p": 21,
+"sz": "3.38 oz",
+"sh": "flip",
+"l": "snail",
+"f": {
+"snail": 0,
+"ha": 5,
+"all": 8,
+"pan": 9
+},
+"why": "It’s mostly snail mucin, a slippery humectant that keeps skin damp.",
+"has": "Snail secretion filtrate, hyaluronic acid",
+"q": 0.9,
+"kw": "hydrating essence",
+"u": "https://www.ulta.com/p/advanced-snail-96-mucin-power-essence-xlsImpprod15641052?sku=2504912"
+},
+{
+"id": "b12",
+"s": "toner",
+"b": "Bubble",
+"n": "Bounce Back Balancing Toner Mist",
+"p": 13,
+"sz": "55 ml",
+"sh": "spray",
+"l": "mist",
+"f": {
+"nia": 6
+},
+"why": "It’s a light mist for freshening up. No fragrance.",
+"has": "B vitamins",
+"ff": 1,
+"q": 0.45,
+"kw": "oil balancing",
+"c": [
+"#D8D0E9",
+"#FBE3A9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b13",
+"s": "toner",
+"b": "Bubble",
+"n": "Cosmic Silk Hydrating Milky Toner",
+"p": 16,
+"sz": "",
+"sh": "flip",
+"l": "milky|toner",
+"f": {
+"glyc": 2
+},
+"why": "It’s a milky layer for skin that drinks up moisturizer. No fragrance.",
+"has": "Hydrating milk base",
+"ff": 1,
+"q": 0.45,
+"kw": "hydrating milk",
+"c": [
+"#FFF6EF",
+"#D8D0E9"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "b14",
+"s": "eye",
+"b": "Bubble",
+"n": "Morning Rays Brightening Eye Cream",
+"p": 14,
+"sz": "15 ml",
+"sh": "mini",
+"l": "eye",
+"f": {
+"glyc": 2
+},
+"why": "It’s a small eye cream with turmeric. No fragrance.",
+"has": "Turmeric",
+"ff": 1,
+"q": 0.4,
+"kw": "",
+"c": [
+"#FBE3A9",
+"#FFFAF5"
+],
+"u": "https://hellobubble.com/collections/all-except-gifcards"
+},
+{
+"id": "sc",
+"s": "shave",
+"b": "Vanicream",
+"n": "Shave Cream",
+"p": 14,
+"sz": "6 oz",
+"sh": "big",
+"l": "shave",
+"f": {
+"pan": 5,
+"glyc": 1
+},
+"why": "It’s made for skin that gets irritated easily. No fragrance or alcohol.",
+"has": "Glycerin, panthenol. Alcohol-free",
+"ff": 1,
+"q": 1.1,
+"kw": "calm",
+"u": "https://www.vanicream.com/product/vanicream-shave-cream"
+},
+{
+"id": "cb",
+"s": "balm",
+"b": "La Roche-Posay",
+"n": "Cicaplast Balm B5+",
+"p": 19,
+"sz": "",
+"sh": "mini",
+"l": "balm",
+"f": {
+"pan": 6,
+"shea": 4,
+"dim": 3,
+"zinc": 14,
+"cen": 12,
+"glyc": 1
+},
+"why": "It’s a balm for dry, irritated spots. A dab goes a long way.",
+"has": "Panthenol",
+"ff": 1,
+"q": 1.1,
+"kw": "sooth balm",
+"u": "https://www.laroche-posay.us/our-products/body/body-lotion/cicaplast-balm-b5-for-dry-skin-irritations-cicaplastbalmb5.html"
+}
+]
