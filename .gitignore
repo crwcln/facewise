@@ -8,8 +8,8 @@ render/out/
 render/mas/
 render/*.png
 render/*.log
-logo/*.html
-logo/*.png
+
+
 __pycache__/
 *.pyc
 node_modules/

@@ -94,8 +94,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const app = $('#app'), stage = $('#stage'), world = $('#world'), shelfEl = $('#shelf'), panes = $('#panes'), layer = $('#layer');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon = (n, c = '') => `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const mark = c => $('.logo .mark').outerHTML.replace(/class="mark[^"]*"/, `class="mark ${c}"`);
-$('.logo .mark').addEventListener('animationend', e => e.currentTarget.classList.remove('hi'), {once:true});
+const mark = c => `<img class="mark ${c}" src="img/dw-head.webp" width="168" height="182" alt="">`;
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const wide = matchMedia('(min-width:860px)');
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -253,7 +252,7 @@ const stageBox = () => ({w:stage.clientWidth, h:stage.clientHeight, vis:wide.mat
 function frame(on) {
   const b = stageBox(), min = b.vis / ROOM.h; let U, X, Y, x, v;
   if (on === 'mirror') { U = pillW() / 1.5; x = 0; v = 2.291; X = b.w / 2; Y = pillY(); return {U, X, Y, x, v, loose:1}; }
-  if (on === 'home') { U = Math.max(b.w / (wide.matches ? 5 : 4), b.vis / 4.4, min); x = 0; v = -.55; X = b.w / 2; Y = b.vis; }
+  if (on === 'home') { U = Math.max(b.w / (wide.matches ? 5 : 4), b.vis / 4.4, min); x = 0; v = b.vis / U < 3.5 ? -.26 : -.55; X = b.w / 2; Y = b.vis; }
   else { const m = M[on]; U = Math.max(Math.min(b.vis * (wide.matches ? .5 : .68) / m.vis, b.w * .5 / m.gw, 330), b.vis / 3.6, min); x = at[on]; v = ROOM.base; X = b.w / 2; Y = b.vis * (wide.matches ? .72 : .86); }
   return {U, X, Y, x, v};
 }
@@ -266,7 +265,8 @@ function look(on = shot.on, {vis = shot.vis, ms = 850} = {}) {
   world.classList.toggle('near', !!M[on] && f.U > 120);
 }
 const place = (el, x0, x1, v0, v1) => el.style.cssText = `left:${(x0 + ROOM.w / 2) * PX}px;width:${(x1 - x0) * PX}px;top:${(ROOM.v1 - v1) * PX}px;height:${(v1 - v0) * PX}px`;
-place($('#lamp'), 1.08, 2.24, -.05, 1.3); place($('#mirror'), -.76, .76, 1.25, 3.34);
+place($('#lamp'), 1.08, 2.24, -.05, 1.3); place($('#mirror'), -.87, .87, 1.15, 3.45); place($('#dw'), -.85, .85, 1.0032, 3.3032);
+$('#bub').style.cssText = `left:${(.84 + ROOM.w / 2) * PX}px;bottom:${(2.0 - ROOM.v1 + ROOM.h) * PX}px`;
 const pillW = () => Math.round(Math.min(app.clientWidth * .6, app.clientHeight * .31, 280)), pillY = () => { const p = $('.pillbox'); return p ? p.getBoundingClientRect().top - app.getBoundingClientRect().top + p.offsetHeight / 2 : app.clientHeight * .3; };
 
 function setTime(t, quiet) {
@@ -274,6 +274,23 @@ function setTime(t, quiet) {
   $('#lamp').setAttribute('aria-label', t === 'pm' ? 'Turn the lamp off and show the morning' : 'Turn the lamp on and show the night'); $('#tabicon').setAttribute('href', t === 'pm' ? '#i-moon' : '#i-sun');
   if (!quiet) say(t === 'pm' ? 'Night' : 'Morning');
 }
+
+/* ================= Dewey: the mirror on the wall ================= */
+const dw = $('#dw'), bub = $('#bub'), EYES = ['open', 'shut', 'happy']; let eyesNow = 'open', acting = [];
+const eyes = e => { eyesNow = e; dw.dataset.eyes = e; }, gaze = (x = 0, y = 0) => { dw.style.setProperty('--ex', x + 'px'); dw.style.setProperty('--ey', y + 'px'); };
+const says = html => { if (html) bub.innerHTML = html; bub.classList.toggle('on', !!html); };
+(function blink() { setTimeout(() => { if (!document.hidden && !calm.matches && eyesNow === 'open') { dw.dataset.eyes = 'shut'; setTimeout(() => dw.dataset.eyes = eyesNow, 120); } blink(); }, 2400 + Math.random() * 3800); })();
+/* [ms, what he does] in order; a new view cancels what is left */
+const act = (...steps) => { acting.forEach(clearTimeout); acting = steps.map(([ms, f]) => setTimeout(f, calm.matches ? Math.min(ms, 50) : ms)); };
+function dewey(name) {
+  act(); gaze(); says(); dw.classList.remove('nod'); const tucked = name === 'today' && timeNow === 'pm' && S.log[dayKey()]?.pm; eyes(tucked ? 'shut' : 'open');
+  if (name === 'welcome') act([900, () => says('Hi, I’m<br>Dewey')], [3000, () => gaze(0, 7)], [4300, () => gaze()]);
+  if (name === 'result') act([500, () => gaze(-5, 7)], [1150, () => gaze(5, 7)], [1900, () => { gaze(); eyes('happy'); }], [3500, () => eyes('open')]);
+  if (name === 'today' && photoDue()) act([700, () => says('It’s photo<br>day')]);
+  if (name === 'done') { dw.classList.add('nod'); eyes('happy'); act([700, () => says('Nice<br>work')], [4200, () => { if (timeNow === 'pm') { eyes('shut'); says(); } else eyes('open'); }]); }
+}
+const wallFace = () => `<span class="dwface"><img src="img/dw-face_am.webp" alt=""><img src="img/dw-open_am.webp" alt=""></span>`;
+const onFeet = (w, e = 'open') => `<span class="dws hello" style="--w:${w}px" data-eyes="${e}" aria-hidden="true"><img class="armD" src="img/dy-armD.webp" alt=""><img class="armU" src="img/dy-armU.webp" alt=""><img src="img/dy-body.webp" alt=""><span class="eyes">${EYES.map(k => `<span class="${k}"><img src="img/dy-${k}.webp" alt=""></span>`).join('')}</span></span>`;
 
 /* ================= views ================= */
 let view = 'boot', pane = null;
@@ -291,7 +308,7 @@ function show(name, html, {full = false, cls = '', dx = 0, focus = true, tone = 
   panes.append(p); if (full && !cls.includes('cam')) p.animate([{opacity:0}, {opacity:1}], {duration:calm.matches ? 80 : 200, easing:'ease-out'});
   pane = p; view = name; stage.inert = full; if (TABS.includes(name)) { S.last = name; S.lastAt = Date.now(); save(); } app.dataset.view = name; app.classList.toggle('has-tabs', TABS.includes(name));
   for (const b of $$('.tabs button')) b.dataset.to === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
-  $('#note').classList.toggle('on', name === 'today' && photoDue());
+  dewey(name);
   $('#mirror').style.pointerEvents = name === 'today' ? '' : 'none'; $('#mirror').tabIndex = name === 'today' ? 0 : -1;
   if (focus) { const h = $('h1', p); if (h) { h.tabIndex = -1; h.focus({preventScroll:true}); } }
   return p;
@@ -356,13 +373,13 @@ async function drawPhoto() {
   const img = ph.url ? `<img src="${ph.url}" alt="Your photo">` : '';
   if (s === 'intro') {
     const blocked = await camBlocked(); if (ph.state !== 'intro') return;
-    box.innerHTML = FACE;
+    box.innerHTML = wallFace();
     t.innerHTML = `<h1>One photo, straight on</h1><ul class="checks"><li>${icon('sun')}Face a window or a bright wall</li><li>${icon('check')}Glasses off, hair back</li><li>${icon('check')}Same spot every week</li></ul>
       <div class="stack">${blocked ? pickInput('snapfile', '', 'Open the camera') : '<button class="btn" data-act="camOpen"><span>Open the camera</span></button>'}
       ${ph.from === 'quiz' ? '<button class="btn text" data-act="photoSkip">Skip the photo</button>' : pickInput('libfile', 'text', 'Choose a photo you have', '')}</div>
       <p class="lock">${icon('lock')}<span>Your photo stays on this device unless you ask Claude to look at it.</span></p>`;
   } else if (s === 'noCam') {
-    box.innerHTML = FACE;
+    box.innerHTML = wallFace();
     t.innerHTML = `<h1>Use your phone’s camera</h1><p class="lead">The live mirror isn’t available here, so take the photo with your camera app instead. Line your face up in the middle.</p><div class="stack">${pickInput('snapfile', '', 'Take the photo')}${pickInput('libfile', 'text', 'Choose a photo you have', '')}</div>`;
   } else if (s === 'live') {
     box.innerHTML = `<video class="self" autoplay playsinline muted></video>${FACE}`; const v = $('video', box); v.srcObject = stream; v.play().catch(() => {});
@@ -530,7 +547,7 @@ const dateOf = t => new Date(t).toLocaleDateString('en-US', {month:'short', day:
 async function photosView() {
   const p = show('photos', '<h1>Photos</h1><div class="hold"></div>', {full:true, tone:'glass'}), all = await photos.all(); if (pane !== p) return;
   const day = new Date(2026, 0, 4 + +S.times.photo).toLocaleDateString('en-US', {weekday:'long'}), hold = $('.hold', p), recent = all.length && Date.now() - all.at(-1).at < 5 * 864e5;
-  if (!all.length) hold.innerHTML = `<div class="empty"><div class="glasswrap"><div class="pillbox" style="--pw:${Math.round(pillW() * .76)}px">${FACE}</div></div><h2 style="margin-top:24px">Start with one</h2><p class="lead" style="max-width:34ch">Take one every ${day}, same spot, same light. Two photos a month apart tell you more than any single scan.</p></div>`;
+  if (!all.length) hold.innerHTML = `<div class="empty">${onFeet(210)}<h2 style="margin-top:14px">Start with one</h2><p class="lead" style="max-width:34ch">Take one every ${day}, same spot, same light. Two photos a month apart tell you more than any single scan.</p></div>`;
   else if (all.length === 1) hold.innerHTML = `<div class="empty"><div class="glasswrap"><div class="pillbox" style="--pw:${Math.round(pillW() * .86)}px"><img src="${urlOf(all[0])}" alt="Your photo from ${dateOf(all[0].at)}"></div></div><h2 style="margin-top:24px">${dateOf(all[0].at)}</h2><p class="lead" style="max-width:34ch">Come back ${new Date().getDay() === +S.times.photo ? 'next ' : ''}${day} and you’ll have two to compare.</p></div>`;
   else { const a = all[0], b = all.at(-1); hold.innerHTML = `<p class="lead">Drag to compare your first and latest.</p><div class="cmp"><div class="pillbox"><img src="${urlOf(a)}" alt="${dateOf(a.at)}"><img class="b" src="${urlOf(b)}" alt="${dateOf(b.at)}"></div><i class="edge"></i><input type="range" id="cmp" min="0" max="100" value="50" aria-label="Compare ${dateOf(a.at)} and ${dateOf(b.at)}"></div><p class="ends"><span>${dateOf(a.at)}</span><span>${dateOf(b.at)}</span></p><ul class="film">${all.slice().reverse().map(x => `<li><img src="${urlOf(x)}" alt="">${dateOf(x.at)}</li>`).join('')}</ul>`; }
   hold.insertAdjacentHTML('beforeend', `<div class="stack" style="max-width:440px;margin-inline:auto"><button class="btn ${recent ? 'quiet' : ''}" data-act="photo"><span>${!all.length ? 'Take your first photo' : recent ? 'Take another one' : 'Take this week’s photo'}</span></button>${all.length ? '<button class="btn text" data-act="wipePhotos">Delete all photos</button>' : ''}</div><p class="lock">${icon('lock')}<span>Photos are kept on this device, not on a server.</span></p>`);
@@ -539,7 +556,7 @@ async function photosView() {
 /* ---- ask ---- */
 let asking = null;
 const aboutMe = () => { const a = S.a, P = plan(); return JSON.stringify({skin_by_afternoon:a.feel, stings_or_turns_red:a.sens, wants:goalsOf(a), shaves:a.shave, avoid:a.avoid, owns:a.own, budget_per_product:a.budget, seen_in_photo_and_confirmed:S.seen, sample_answers:S.sample, shelf:Object.values(P).map(i => ({step:STEP[i.slot].t, product:i.own ? 'their own, unknown' : `${i.pick.b} ${i.pick.n}`, price:i.pick.p, when:whenUsed(i.slot)})), morning:steps('am').map(k => STEP[k].t), night:steps('pm').map(k => STEP[k].t)}); };
-const RULES = () => `You are the skincare helper inside Facewise, a small routine app. Answer the person's question about their own routine.
+const RULES = () => `You are Dewey, a friendly bathroom mirror who helps people with skincare inside Facewise, a small routine app. Answer the person's question about their own routine. You are an AI: say so if they ask, and never claim to see them.
 How to write: plain, warm, direct. Under 90 words. Plain text only, no markdown, no headings, no lists with symbols. Lead with the answer.
 Be honest: if they don't need to buy anything, say so. One new product at a time. If a claim is uncertain, say so.
 Products: suggest only from this checked list, by exact name: ${PRODUCTS.map(p => `${p.b} ${p.n} (${p.s}${p.p ? ', about $' + p.p : ''})`).join('; ')}.
@@ -548,15 +565,15 @@ If the question isn't about skin, shaving, sun protection or this routine, say i
 Their answers and shelf: ${aboutMe()}`;
 function starters() { const P = plan(), o = []; if (P.treat && P.shave) o.push('Can I shave and use treatment on the same day?'); if (bill(P).n > 1) o.push('If I only buy one thing, which one?'); o.push('My face stings tonight. What should I skip?'); if (S.a.feel !== 'oily') o.push('Is rinsing with water really enough in the morning?'); return o.slice(0, 3); }
 function askView() {
-  show('ask', `<h1>Ask about your skin</h1><p class="lead">It knows your answers and what’s on your shelf.</p><div class="chat" id="chat" aria-live="polite"></div>`, {full:true, cls:'ask', focus:!S.chat.length});
-  pane.insertAdjacentHTML('beforeend', `<form class="compose" id="compose"><textarea id="draft" rows="1" placeholder="Ask a question" aria-label="Your question" enterkeyhint="send"></textarea><button type="submit" aria-label="Send">${icon('up')}</button></form>`);
+  show('ask', `<h1>Ask Dewey</h1><p class="lead">He knows your answers and what’s on your shelf.</p><div class="chat" id="chat" aria-live="polite"></div>`, {full:true, cls:'ask', focus:!S.chat.length});
+  pane.insertAdjacentHTML('beforeend', `<div class="dock"><form class="compose" id="compose"><textarea id="draft" rows="1" placeholder="Ask a question" aria-label="Your question" enterkeyhint="send"></textarea><button type="submit" aria-label="Send">${icon('up')}</button></form></div>`);
   const d = $('#draft'); d.value = S.draft || ''; grow(d); drawChat();
 }
 const grow = t => { t.style.height = '46px'; t.style.height = Math.min(120, Math.max(46, t.scrollHeight)) + 'px'; };
 function drawChat() {
   const c = $('#chat'); if (!c) return; c.replaceChildren();
   for (const m of S.chat) bubble(m.role, m.content);
-  if (!S.chat.length) { const w = document.createElement('div'); w.className = 'chips'; for (const s of starters()) { const b = document.createElement('button'); b.className = 'chip'; b.dataset.act = 'chip'; b.textContent = s; w.append(b); } c.append(w); }
+  if (!S.chat.length) { c.insertAdjacentHTML('beforeend', onFeet(Math.min(200, app.clientHeight * .235))); const w = document.createElement('div'); w.className = 'chips'; for (const s of starters()) { const b = document.createElement('button'); b.className = 'chip'; b.dataset.act = 'chip'; b.textContent = s; w.append(b); } c.append(w); }
   else { const b = document.createElement('button'); b.className = 'btn text'; b.dataset.act = 'clearChat'; b.textContent = 'Clear this chat'; c.append(b); }
   const f = document.createElement('p'); f.className = 'tip'; f.textContent = 'Answers come from Claude and can be wrong. For anything painful, spreading or changing, see a doctor.'; c.append(f);
 }
@@ -579,7 +596,7 @@ const icsDate = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate(
 function icsFile() {
   const now = new Date(), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), ev = (uid, d, t, mins, rule, title, note) => { const [h, m] = t.split(':').map(Number), e = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m + mins); return ['BEGIN:VEVENT', `UID:facewise-${uid}@facewise`, `DTSTAMP:${stamp}`, `DTSTART:${icsDate(d)}T${pad(h)}${pad(m)}00`, `DTEND:${icsDate(e)}T${pad(e.getHours())}${pad(e.getMinutes())}00`, `RRULE:${rule}`, `SUMMARY:${title}`, `DESCRIPTION:${note}`, 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT']; };
   const from = t => { const [h, m] = t.split(':').map(Number), d = new Date(); return now.getHours() * 60 + now.getMinutes() < h * 60 + m ? d : addDays(d, 1); }, pd = addDays(now, ((+S.times.photo - now.getDay() + 7) % 7) || 7);
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Facewise//EN', 'CALSCALE:GREGORIAN', ...ev('am', from(S.times.am), S.times.am, 5, 'FREQ=DAILY', 'Morning skincare', 'Finish with sunscreen.'), ...ev('pm', from(S.times.pm), S.times.pm, 5, 'FREQ=DAILY', 'Night skincare', 'A few steps\\, then bed.'), ...ev('photo', pd, S.times.am, 5, 'FREQ=WEEKLY', 'Weekly skin photo', 'Same spot\\, same light.'), 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Facewise//EN', 'CALSCALE:GREGORIAN', ...ev('am', from(S.times.am), S.times.am, 5, 'FREQ=DAILY', 'Morning routine with Dewey', 'Finish with sunscreen.'), ...ev('pm', from(S.times.pm), S.times.pm, 5, 'FREQ=DAILY', 'Night routine with Dewey', 'A few steps\\, then bed.'), ...ev('photo', pd, S.times.am, 5, 'FREQ=WEEKLY', 'Photo day with Dewey', 'Same spot\\, same light.'), 'END:VCALENDAR'].join('\r\n') + '\r\n';
 }
 const gcal = (t, title) => { const [h, m] = S.times[t].split(':').map(Number), d = new Date(), e = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m + 5), f = (x, a, b) => `${icsDate(x)}T${pad(a)}${pad(b)}00`; return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(d, h, m)}/${f(e, e.getHours(), e.getMinutes())}&recur=${encodeURIComponent('RRULE:FREQ=DAILY')}`; };
 let dl = null; self.claude?.use?.('downloads').then(d => dl = d).catch(() => {});
@@ -590,7 +607,7 @@ function reminders() {
     <button class="btn" data-act="ics">${icon('cal')}<span>Add to my calendar</span></button><p class="tip" id="icsmsg" role="status">Opens a calendar file with all three. On iPhone, choose Calendar.</p>
     <h3>Use Google Calendar?</h3><div class="links" id="glinks"></div>`, 'Reminders'); glinks();
 }
-const glinks = () => { const g = $('#glinks'); if (g) g.innerHTML = `<a href="${gcal('am', 'Morning skincare')}" target="_blank" rel="noopener">${icon('out')}Add the morning one</a><a href="${gcal('pm', 'Night skincare')}" target="_blank" rel="noopener">${icon('out')}Add the night one</a>`; };
+const glinks = () => { const g = $('#glinks'); if (g) g.innerHTML = `<a href="${gcal('am', 'Morning routine with Dewey')}" target="_blank" rel="noopener">${icon('out')}Add the morning one</a><a href="${gcal('pm', 'Night routine with Dewey')}" target="_blank" rel="noopener">${icon('out')}Add the night one</a>`; };
 async function ics() {
   const m = $('#icsmsg'); if (!dl) { m.textContent = 'This view can’t save files. Use the Google Calendar links below.'; return; }
   try { await dl.save({filename:'facewise-reminders.ics', data:icsFile()}); S.remind = true; save(); m.textContent = 'Saved. Open the file to add all three reminders.'; if (view === 'today') today({quiet:true}); }
