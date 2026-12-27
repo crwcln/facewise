@@ -130,9 +130,10 @@ const seek = (p, pics) => `https://www.google.com/search?${pics ? 'udm=2' : 'udm
    World units are 10 cm. x runs left to right, v runs up. The room picture covers 8.2 by 4.9 units. */
 const ROOM = {w:8.2, h:4.9, v1:3.8525, base:-.047};
 const M = {};                          // the container standing in each place, with its size
+const skin = p => { const m = Packs.all.get(p.id); return m ? {...p.look, pack:p.id, at:m.at} : p.look; }, dims = lk => lk.pack ? Packs.dims(lk) : Bottles.SHAPE[lk.s];
 /* plain bottles for steps with no product yet, and for things people already own */
 const PLAIN = {wash:{s:'pump', a:'#FFF6EE', b:'#FFB890', text:'wash'}, treat:{s:'drop', a:'#E3EBE2', b:'#FFFAF6', text:'treat'}, cream:{s:'jar', a:'#FFD6BF', b:'#FFFAF6', text:'cream'}, sun:{s:'tube', a:'#FFFAF6', b:'#FFC9A3', text:'SPF'}, shave:{s:'big', a:'#E3EBE2', b:'#CDDACB', text:'shave'}, balm:{s:'pot', a:'#FFF6EE', b:'#E8D3DC', text:'balm'}, rinse:{s:'rinse', a:'#FFF6EE', b:'#DCEBEA', text:''}};
-const lookFor = k => { if (k === 'rinse' || !S.a.feel) return PLAIN[k]; if (view === 'quiz' && QUIZ[S.q]?.k === 'own') return PLAIN[k]; const it = plan()[k]; return !it ? PLAIN[k] : it.own ? {...PLAIN[k], text:'yours'} : it.pick.look; };
+const lookFor = k => { if (k === 'rinse' || !S.a.feel) return PLAIN[k]; if (view === 'quiz' && QUIZ[S.q]?.k === 'own') return PLAIN[k]; const it = plan()[k]; return !it ? PLAIN[k] : it.own ? {...PLAIN[k], text:'yours'} : skin(it.pick); };
 const LIFT = ['drop', 'jar', 'tub', 'pot'], PRESS = ['pump', 'foam', 'oil', 'slim', 'spray'];
 const B = .17, PX = 100;
 const at = {};                         // x of each bottle on the shelf
@@ -142,9 +143,9 @@ const copy = (c, cls = '') => { c.className = cls; return c; };
 const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); e.target.paint(); } }, {rootMargin:'400px'});
 customElements.get('fw-pic') || customElements.define('fw-pic', class extends HTMLElement {
   connectedCallback() { if (!this.firstChild) near.observe(this); } disconnectedCallback() { near.unobserve(this); }
-  async paint() { try { this.replaceChildren(await Bottles.still(JSON.parse(this.dataset.lk), +this.dataset.px * Math.min(3, devicePixelRatio || 1))); this.classList.add('on'); } catch { this.classList.add('off'); } }
+  async paint() { try { this.replaceChildren(await (lk => (lk.pack ? Packs : Bottles).still(lk, +this.dataset.px * Math.min(3, devicePixelRatio || 1)))(JSON.parse(this.dataset.lk))); this.classList.add('on'); } catch { this.classList.add('off'); } }
 });
-const pic = (lk, px, max = 999, top = 999) => { const m = Bottles.SHAPE[lk.s], s = Math.min(px / (m.vis + .22), max / m.gw, top); return `<fw-pic class="pic" data-lk="${esc(JSON.stringify(lk))}" data-px="${(m.vis * s).toFixed(0)}" style="width:${(m.w * s).toFixed(1)}px;height:${(m.h * s).toFixed(1)}px;margin-top:${(px - m.h * s).toFixed(1)}px"></fw-pic>`; };
+const pic = (lk, px, max = 999, top = 999) => { const m = dims(lk), s = Math.min(px / (m.vis + .22), max / m.gw, top); return `<fw-pic class="pic" data-lk="${esc(JSON.stringify(lk))}" data-px="${(m.vis * s).toFixed(0)}" style="width:${(m.w * s).toFixed(1)}px;height:${(m.h * s).toFixed(1)}px;margin-top:${(px - m.h * s).toFixed(1)}px"></fw-pic>`; };
 
 function arrange(keys, room = 3.35) {
   let tot = keys.reduce((s, k) => s + M[k].gw, 0), gap = .1;
@@ -154,7 +155,7 @@ function arrange(keys, room = 3.35) {
 }
 let shelfKeys = [];
 function setShelf(keys, {drop = true, gap = 95, wait:hold = 0, room} = {}) {
-  for (const k of keys) { const lk = lookFor(k); M[k] = {...Bottles.SHAPE[lk.s], lk, key:JSON.stringify(lk)}; }
+  for (const k of keys) { const lk = lookFor(k); M[k] = {...dims(lk), lk, key:JSON.stringify(lk)}; }
   arrange(keys, room);
   const had = new Set(shelfKeys); shelfKeys = keys.slice();
   for (const el of $$('.v', shelfEl)) if ((!keys.includes(el.dataset.k) || el.dataset.look !== M[el.dataset.k].key) && !el.dataset.gone) {
@@ -164,11 +165,11 @@ function setShelf(keys, {drop = true, gap = 95, wait:hold = 0, room} = {}) {
   for (const k of keys) {
     let el = $(`.v[data-k=${k}]:not([data-gone])`, shelfEl); const m = M[k], left = (at[k] + ROOM.w / 2) * PX;
     if (!el) {
-      el = document.createElement('div'); el.className = 'v'; el.dataset.k = k; el.dataset.s = m.lk.s; el.dataset.look = m.key;
+      el = document.createElement('div'); el.className = 'v'; el.dataset.k = k; el.dataset.s = m.lk.pack ? 'photo' : m.lk.s; el.dataset.look = m.key;
       el.style.cssText = `left:${-m.w * PX / 2}px;top:${(ROOM.v1 - ROOM.base + B - m.h) * PX}px;width:${m.w * PX}px;height:${m.h * PX}px;translate:${left}px 0`;
       el.innerHTML = `<button class="hit" data-act="bottle" data-k="${k}" aria-label="${STEP[k].t}"></button>`;
       shelfEl.append(el);
-      const ready = Bottles.full(m.lk).then(o => { const hit = el.lastElementChild; if (o.amTop) { const t = document.createElement('span'); t.className = 'top'; t.append(copy(o.amTop), copy(o.pmTop, 'night')); el.insertBefore(t, hit); } const body = [copy(o.am), copy(o.pm, 'night')]; m.under ? body.forEach(c => el.insertBefore(c, hit)) : el.prepend(...body); }).catch(() => {});
+      const ready = (m.lk.pack ? Packs : Bottles).full(m.lk).then(o => { const hit = el.lastElementChild; if (o.amTop) { const t = document.createElement('span'); t.className = 'top'; t.append(copy(o.amTop), copy(o.pmTop, 'night')); el.insertBefore(t, hit); } const body = [copy(o.am), copy(o.pm, 'night')]; m.under ? body.forEach(c => el.insertBefore(c, hit)) : el.prepend(...body); }).catch(() => {});
       if (drop) {
         const t = hold + gap * i++; el.style.opacity = 0;
         Promise.race([ready, wait(5000)]).then(() => {
@@ -481,7 +482,7 @@ const badge = p => { const m = board().get(p.id); return m ? `<span class="fit l
 function shelfView({focus = true} = {}) {
   const P = plan(), b = bill(P), noShave = ['most', 'some'].includes(S.a.shave) && !P.shave, old = Object.values(P).some(i => !i.own && i.pick.y);
   show('shelf', `<h1>Your shelf</h1><p class="lead">${b.n ? `${WORDS[b.n]} to buy, about $${b.sum}${b.open ? ' plus shave cream' : ''}.` : 'Nothing to buy.'}${b.own ? ` ${WORDS[b.own]} you already own.` : ''}</p>
-    <div class="prods">${Object.values(P).map(i => `<button class="prod" data-act="info" data-k="${i.slot}"><span class="thumb">${pic(i.own ? {...PLAIN[i.slot], text:'yours'} : i.pick.look, 98, 74)}</span><span><span class="use">${STEP[i.slot].t}, ${whenUsed(i.slot).replace(/^M(orning)/, 'm$1').replace(/^N/, 'n')}</span><h3>${i.own ? 'The one you have' : esc(i.pick.n)}</h3><p class="by">${i.own ? `When it runs out: ${esc(i.pick.b)} ${esc(i.pick.n)}` : `${esc(i.pick.b)}. ${price(i.pick)}`}</p></span></button>`).join('')}</div>
+    <div class="prods">${Object.values(P).map(i => `<button class="prod" data-act="info" data-k="${i.slot}"><span class="thumb">${pic(i.own ? {...PLAIN[i.slot], text:'yours'} : skin(i.pick), 98, 74)}</span><span><span class="use">${STEP[i.slot].t}, ${whenUsed(i.slot).replace(/^M(orning)/, 'm$1').replace(/^N/, 'n')}</span><h3>${i.own ? 'The one you have' : esc(i.pick.n)}</h3><p class="by">${i.own ? `When it runs out: ${esc(i.pick.b)} ${esc(i.pick.n)}` : `${esc(i.pick.b)}. ${price(i.pick)}`}</p></span></button>`).join('')}</div>
     ${noShave ? '<p class="tip">No shave cream on our list passes everything you asked to avoid, so we left it out.</p>' : ''}
     <div class="stack"><button class="btn quiet" data-act="browse"><span>Browse all ${Match.all.length} products</span></button></div>
     <p class="fine"><b>How these were picked.</b> We read each product’s ingredients against your answers. What counts for what follows a 2025 survey of 62 dermatologists. No brand paid to be here.${old ? ' Some prices are from 2023 or 2024 store lists, so check before you buy.' : ` Prices were checked on ${CHECKED}.`} The bottles are our own drawings in the right kind of container, so go by the name when you shop.</p>
@@ -490,7 +491,7 @@ function shelfView({focus = true} = {}) {
 function card(p, it) {
   const k = p.s, own = !!it?.own, n = nights(p), m = board().get(p.id), slotOn = plan()[k], mind = [...(n ? [n.length === 1 ? 'Once a week is plenty.' : 'Start with three nights a week: Monday, Wednesday and Friday.'] : []), ...new Set([...Match.watch(p, prof()).filter(x => !(n && x.startsWith('It can dry'))), ...(p.mind || [])]), ...(own ? [] : ['New to you? Dab a little on your inner forearm twice a day for four to five days first.'])];
   const host = p.u ? new URL(p.u).hostname.replace('www.', '') : '';
-  sheet(`<div class="hero">${pic(p.look, 180)}</div><p class="brand">${esc(p.b)}</p><h2>${esc(p.n)}</h2><p class="price">${price(p)}</p><p style="margin-top:10px">${badge(p)}</p>
+  sheet(`<div class="hero">${pic(skin(p), 180)}</div><p class="brand">${esc(p.b)}</p><h2>${esc(p.n)}</h2><p class="price">${price(p)}</p><p style="margin-top:10px">${badge(p)}</p>
     ${own ? '<p class="fine" style="margin-top:16px">You already have one of these. Use it up first, then come back to this pick.</p>' : ''}
     ${m?.say ? `<h3>Why to skip it</h3><p>${esc(m.say)}.</p>` : `<h3>${it ? 'Why it’s on your shelf' : 'For your skin'}</h3><ul class="why">${reasons(p).map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul>`}
     <h3>How to use it</h3><p>${esc(howTo(p))}</p>
@@ -499,10 +500,17 @@ function card(p, it) {
     ${!it && slotOn ? `<button class="btn" data-act="swap" data-k="${k}" data-id="${p.id}" ${m?.say ? 'hidden' : ''}><span>Put it on my shelf</span></button>` : ''}
     <a class="btn ${!it && slotOn && !m?.say ? 'soft' : ''}" href="${esc(p.u || seek(p))}" target="_blank" rel="noopener"><span>${p.u ? 'See it at ' + esc(host) : 'Find it in stores'}</span>${icon('out')}</a>
     <a class="btn soft" href="${esc(seek(p, 1))}" target="_blank" rel="noopener"><span>Photos of the real one</span>${icon('out')}</a>
+    ${packRow(p)}
     ${it ? `<button class="row plain" style="margin-top:12px;background:var(--sage)" role="switch" data-act="own" data-k="${k}" aria-checked="${own}"><span class="grow"><b>I already have ${k === 'sun' ? 'a sunscreen' : 'something like this'}</b></span><span class="sw"></span></button>` : ''}
-    ${it?.alts.length ? `<h3>Other good fits</h3><div class="alts" style="margin-top:10px">${it.alts.map(q => `<div class="alt">${pic(q.look, 58, 44)}<div><b>${esc(q.b)} ${esc(q.n)}</b><small>${price(q)}</small></div><button data-act="swap" data-k="${k}" data-id="${q.id}" aria-label="Swap to ${esc(q.b)} ${esc(q.n)}">Swap</button></div>`).join('')}</div>` : ''}`, `${p.b} ${p.n}`);
+    ${it?.alts.length ? `<h3>Other good fits</h3><div class="alts" style="margin-top:10px">${it.alts.map(q => `<div class="alt">${pic(skin(q), 58, 44)}<div><b>${esc(q.b)} ${esc(q.n)}</b><small>${price(q)}</small></div><button data-act="swap" data-k="${k}" data-id="${q.id}" aria-label="Swap to ${esc(q.b)} ${esc(q.n)}">Swap</button></div>`).join('')}</div>` : ''}`, `${p.b} ${p.n}`);
   const el = $('#inci'); loadLists().then(() => { const L = Match.list(p.id); if (L) el.textContent = cap(L.map(w => w.split('\\')[0]).join(', ')) + '.'; else if (!p.has) el.textContent = 'We don’t have the full list. Check the label.'; });
 }
+function packRow(p) {
+  const m = Packs.all.get(p.id), pick = `<label class="btn soft" for="packfile"><span>${m ? 'Use a different photo' : 'Add my own photo'}</span><input class="sr" type="file" id="packfile" data-id="${p.id}" accept="image/*"></label>`;
+  return `${pick}<p class="tip" id="packmsg" role="status">${m ? (m.whole && !m.cut ? 'We couldn’t find a plain background to remove, so this is the whole photo.' : 'Your photo is on this bottle’s spot. It stays on this device.') : 'A photo on a plain background works best. It takes this bottle’s place on your shelf and stays on this device.'}</p>${m ? `<div class="pair">${m.cut ? `<button class="btn quiet soft" data-act="packFlip" data-id="${p.id}">${m.whole ? 'Cut it out' : 'Keep the background'}</button>` : ''}<button class="btn quiet soft" data-act="packDrop" data-id="${p.id}">Remove my photo</button></div>` : ''}`;
+}
+const recard = id => { const p = byId[id], it = plan()[p.s]; refresh(); if (view === 'browse') { const y = pane.scrollTop, n = B2.n; sift(); while (B2.n < n) more(); pane.scrollTop = y; } card(p, it?.pick === p ? it : null); };
+async function addPack(id, f) { if (!f) return; const m = $('#packmsg'); m.textContent = 'Cutting it out'; await wait(30); try { const o = await Packs.add(id, f); recard(id); if (!o.kept) $('#packmsg').textContent = 'Added, but this browser won’t save it, so it’ll be gone when you close the page.'; say('Photo added'); } catch { m.textContent = 'That file didn’t open. Try a JPEG or PNG photo.'; } }
 let lists; const loadLists = () => lists ??= fetch('labels.json').then(r => r.json()).then(Match.learn).catch(() => { lists = null; });
 function info(k) { const it = plan()[k]; if (it) card(it.pick, it); }
 
@@ -526,7 +534,7 @@ function sift() {
 }
 function more() {
   const el = $('#rows'); if (!el || B2.n >= B2.rows.length) return; const m = board();
-  el.insertAdjacentHTML('beforeend', B2.rows.slice(B2.n, B2.n + 24).map(p => `<button class="prod" data-act="card" data-id="${p.id}"><span class="thumb">${pic(p.look, 78, 60)}</span><span><span class="use">${esc(p.b)}</span><h3>${esc(p.n)}</h3><p class="by">${price(p)}</p>${badge(p)}${m.get(p.id).say ? `<small class="no">${esc(m.get(p.id).say)}</small>` : ''}</span></button>`).join('')); B2.n += 24;
+  el.insertAdjacentHTML('beforeend', B2.rows.slice(B2.n, B2.n + 24).map(p => `<button class="prod" data-act="card" data-id="${p.id}"><span class="thumb">${pic(skin(p), 78, 60)}</span><span><span class="use">${esc(p.b)}</span><h3>${esc(p.n)}</h3><p class="by">${price(p)}</p>${badge(p)}${m.get(p.id).say ? `<small class="no">${esc(m.get(p.id).say)}</small>` : ''}</span></button>`).join('')); B2.n += 24;
 }
 
 /* ---- photos ---- */
@@ -636,6 +644,7 @@ const acts = {
   tab(b) { shut(true); if (b.dataset.to !== view) go(b.dataset.to); },
   begin() { go('ritual'); }, step, stepBack() { ritual({i:R.i - 1, keep:true, back:true}); }, leave() { clearTimeout(R.act); go('today'); },
   bottle(b) { const k = b.dataset.k; if (['today', 'result', 'done'].includes(view) && k !== 'rinse') info(k); else { const el = b.closest('.v'); if (el.classList.contains('open')) el.classList.remove('open'); else use(k); } },
+  async packFlip(b) { await Packs.flip(b.dataset.id); recard(b.dataset.id); }, async packDrop(b) { await Packs.drop(b.dataset.id); recard(b.dataset.id); },
   info(b) { info(b.dataset.k); }, card(b) { const p = byId[b.dataset.id], it = plan()[p.s]; card(p, it?.pick === p ? it : null); }, browse() { shut(true); browse(); },
   kind(b) { B2.kind = b.dataset.k; for (const x of $$('.kind', pane)) x.setAttribute('aria-pressed', x === b); sift(); }, shut() { shut(); }, reminders, you, ics,
   own(b) { const k = b.dataset.k, s = new Set((S.a.own || []).filter(x => x !== 'none')); s.has(k) ? s.delete(k) : s.add(k); S.a.own = [...s]; save(); b.setAttribute('aria-checked', s.has(k)); refresh(); },
@@ -646,7 +655,7 @@ const acts = {
   keep(b) { const n = ph.notes[+b.dataset.i]; n.keep = !n.keep; b.setAttribute('aria-pressed', n.keep); }, byHand() { setPh('hand', {notes:handList(), msg:''}); }, useNotes() { photoDone(true); }, justSave() { photoDone(false); },
   photoSkip() { finishQuiz(); }, photoClose() { S.resume = null; save(); if (ph.from === 'quiz' && !S.ready) quiz({i:QUIZ.length - 1, back:true}); else go(ph.from === 'photos' ? 'photos' : 'today'); },
   async wipePhotos(b) { if (b.dataset.sure) { await photos.clear(); S.lastPhoto = null; save(); go('photos'); say('Photos deleted'); } else { b.dataset.sure = 1; b.textContent = 'Tap again to delete all photos'; } },
-  async wipe(b) { if (!b.dataset.sure) { b.dataset.sure = 1; b.firstElementChild.textContent = 'Tap again to erase everything'; return; } await photos.clear(); S = fresh(); save(); shut(true); go('welcome'); },
+  async wipe(b) { if (!b.dataset.sure) { b.dataset.sure = 1; b.firstElementChild.textContent = 'Tap again to erase everything'; return; } await photos.clear(); await Packs.wipe(); S = fresh(); save(); shut(true); go('welcome'); },
   chip(b) { ask(b.textContent); }, clearChat() { S.chat = []; save(); drawChat(); }
 };
 const refresh = () => { if (view === 'today') today({quiet:true}); else if (view === 'shelf') { const y = pane.scrollTop; shelfView({focus:false}); pane.scrollTop = y; } else if (view === 'result') result(); };
@@ -654,7 +663,7 @@ const refresh = () => { if (view === 'today') today({quiet:true}); else if (view
 document.addEventListener('click', e => { if (!e.target.classList?.contains('gap') || stage.inert) return; document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches('.hit,.hot') && stage.contains(x))?.click(); });
 stage.addEventListener('wheel', e => { if (wide.matches) pane?.scrollBy(0, e.deltaY); }, {passive:true});
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.closest('.out')) return; acts[b.dataset.act]?.(b, e); });
-document.addEventListener('change', e => { const t = e.target; if (t.id === 'snapfile' || t.id === 'libfile') { fromFile(t.files[0]); t.value = ''; } if (/^t_/.test(t.id) && t.value) { S.times[{t_am:'am', t_pm:'pm', t_ph:'photo'}[t.id]] = t.id === 't_ph' ? +t.value : t.value; save(); glinks(); if (view === 'today') today({quiet:true}); } });
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'packfile') { addPack(t.dataset.id, t.files[0]); t.value = ''; } if (t.id === 'snapfile' || t.id === 'libfile') { fromFile(t.files[0]); t.value = ''; } if (/^t_/.test(t.id) && t.value) { S.times[{t_am:'am', t_pm:'pm', t_ph:'photo'}[t.id]] = t.id === 't_ph' ? +t.value : t.value; save(); glinks(); if (view === 'today') today({quiet:true}); } });
 document.addEventListener('input', e => { if (e.target.id === 'find') { B2.q = e.target.value.trim(); sift(); } if (e.target.id === 'cmp') e.target.closest('.cmp').style.setProperty('--x', e.target.value + '%'); if (e.target.id === 'draft') { S.draft = e.target.value; grow(e.target); save(); } });
 document.addEventListener('submit', e => { if (e.target.id === 'compose') { e.preventDefault(); asking ? asking.abort() : ask($('#draft').value); } });
 document.addEventListener('keydown', e => {
@@ -669,6 +678,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && ph.
 async function boot(d) {
   load(d?.v ? d : null);
   for (let i = 0; !Match.ready && i < 3; i++) { try { Match.load(await (await fetch('products.json')).json()); } catch { await wait(600 * (i + 1)); } }
+  await Promise.race([Packs.load(), wait(1500)]);
   if (!Match.ready) { stage.classList.add('ready'); return show('welcome', '<h1>The product list didn’t load</h1><p class="lead">Check your connection, then reload the page.</p>'); } setTime(timeNow, true);
   const first = $(timeNow === 'pm' ? '.bg.night' : '.bg'); Promise.race([first.decode().catch(() => {}), wait(1600)]).then(() => stage.classList.add('ready'));
   if (S.resume?.view === 'photo') go('photo', {from:S.resume.from}); else if (S.ready) go(Date.now() - (S.lastAt || 0) < 6e5 && S.last || 'today', {quiet:true}); else if (S.q > 0) quiz({i:Math.min(S.q, QUIZ.length - 1), first:true}); else welcome();
